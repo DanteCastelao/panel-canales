@@ -2,6 +2,7 @@
 
 python conectar.py ig militar     (después de tocar Copiar en la página de Meta)
 python conectar.py buffer         (después de tocar Copiar en la página de Buffer)
+python conectar.py pagina         (después de copiar la clave en GitHub)
 python conectar.py yt militar     (abre un enlace de Google)
 python conectar.py yt-propio      (pasa el permiso que ya tenía el panel de la PC)
 """
@@ -34,6 +35,23 @@ def portapapeles():
     if len(t) < 20 or any(c.isspace() for c in t):
         sys.exit("En el portapapeles no hay una clave")
     return t
+
+
+def pagina():
+    """El permiso con el que la página escribe en el buzón. Solo se guarda si no sirve para nada más."""
+    t = portapapeles()
+    a, r = {"Authorization": "Bearer " + t}, "https://api.github.com/repos/" + nube.REPO
+    _, h = nube.pedir(r + "/issues/1", cabeceras=a, crudo=True)
+    if not t.startswith("github_pat_"):
+        sys.exit("Esa clave no es de las limitadas a un solo repositorio")
+    for ruta in ("/actions/secrets", "/keys", "/hooks"):
+        try:
+            nube.pedir(r + ruta, cabeceras=a)
+        except nube.Falla:
+            continue
+        sys.exit("Esa clave puede hacer más de lo necesario: no la guardé")
+    nube.llaves({("gh", "pagina"): t})
+    print("Botón de la página conectado. Vence:", h.get("github-authentication-token-expiration") or "nunca")
 
 
 def ig(canal):
@@ -105,6 +123,6 @@ if __name__ == "__main__":
         if q == "yt-propio":
             guardar_yt("propio", {**json.loads((PRIVADO / "cliente.json").read_text(encoding="utf-8")), "refresh_token": json.loads((PRIVADO / "permiso.json").read_text(encoding="utf-8"))["refresh_token"]})
         else:
-            {"ig": ig, "buffer": buffer, "yt": yt}[q](*r)
+            {"ig": ig, "buffer": buffer, "yt": yt, "pagina": pagina}[q](*r)
     except nube.Falla as x:
         sys.exit(str(x))

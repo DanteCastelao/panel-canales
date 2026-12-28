@@ -253,7 +253,7 @@ def publicar():
 def cuidar():
     """Revisa que todos los permisos sigan vivos (los de Instagram no vencen)."""
     k, mal = llaves(), []
-    for red, probar in (("ig", lambda p: pedir(IG + p["id"] + "?fields=username", cabeceras={"Authorization": "Bearer " + p["token"]})), ("yt", yt_cabecera), ("tt", bf_canales)):
+    for red, probar in (("ig", lambda p: pedir(IG + p["id"] + "?fields=username", cabeceras={"Authorization": "Bearer " + p["token"]})), ("yt", yt_cabecera), ("tt", bf_canales), ("gh", lambda t: pedir(f"https://api.github.com/repos/{REPO}/issues/1", cabeceras={"Authorization": "Bearer " + t}))):
         for canal, p in k.get(red, {}).items():
             try:
                 probar(p)
@@ -272,7 +272,7 @@ def medir(ruta):
     for red, f in (("ig", lambda p, ids: ig_medir(p)), ("yt", yt_medir)):
         for canal, p in k.get(red, {}).items():
             c = e["canales"].get(canal, {}).get(red, {"videos": {}})
-            if t - api.get(f"{red}-{canal}", {}).get("t", 0) < 3000:
+            if t - api.get(f"{red}-{canal}", {}).get("t", 0) < (60 if os.environ.get("A_PEDIDO") else 3000):
                 continue
             try:
                 api[f"{red}-{canal}"] = {"t": t, "videos": f(p, list(c["videos"]))}

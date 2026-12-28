@@ -1,5 +1,5 @@
 name: leer
-# Cada corrida lee y publica lo pendiente cada 10 minutos durante una hora, y al terminar lanza la siguiente.
+# Cada corrida lee cada 10 minutos y atiende los pedidos de la página durante una hora, y al terminar lanza la siguiente.
 # El horario de GitHub llega tarde o no llega: queda solo como respaldo por si la cadena se corta.
 on:
   schedule:
@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
   actions: write
 concurrency:
   group: leer
@@ -21,16 +22,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Leer y publicar cada 10 minutos
-        run: |
-          fallas=0
-          for vuelta in 1 2 3 4 5 6; do
-            inicio=$(date +%s)
-            git pull -q || true
-            timeout 900 bash vuelta.sh || fallas=$((fallas+1))
-            [ $vuelta = 6 ] || { falta=$((600 - $(date +%s) + inicio)); [ $falta -gt 0 ] && sleep $falta || true; }
-          done
-          echo "vueltas con fallas: $fallas"; [ $fallas = 0 ]
+      - name: Leer, publicar y atender la página
+        run: bash bucle.sh
       - name: Seguir
         if: ${{ !cancelled() }}
         run: gh workflow run leer.yml -R ${{ github.repository }}

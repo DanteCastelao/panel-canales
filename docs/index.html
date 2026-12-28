@@ -1,81 +1,402 @@
-<!doctype html><html lang="es" data-datos="https://raw.githubusercontent.com/DanteCastelao/panel-canales/datos/estado.bin"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0d181d"><title>Panel</title><link rel="icon" href="data:,">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><meta name="theme-color" content="#14232a">
+<title>Panel</title>
+<link rel="icon" href="propio.png">
 <style>
-:root{--fondo:#0d181d;--panel:#14232a;--alto:#1c3039;--linea:#2a424c;--texto:#f3ead7;--suave:#a9b8b8;--oro:#f2b233;--s1:#338ced;--s2:#e76624;--s3:#00a888;--bien:#0aac23;--mal:#eb6263;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
-main{max-width:1080px;margin:auto;padding:16px 16px 60px}h1,h2,.n{font-family:Bahnschrift,"Arial Narrow",system-ui,sans-serif;font-stretch:condensed}h1{font-size:28px;margin:0}h2{font-size:20px;margin:0 0 12px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}small,.s{color:var(--suave);font-size:13px}
-section{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:16px;margin-top:14px}
-.redes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.redes section{margin:0;padding:12px}.n{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
-button{font:600 14px "Segoe UI",system-ui;color:var(--texto);background:var(--alto);border:1px solid var(--linea);border-radius:99px;padding:9px 14px;min-height:40px;cursor:pointer}button[aria-pressed=true]{background:var(--texto);color:#14232a}button:focus-visible,a:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
-.f{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.p{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}
-.eleg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.eleg label{display:flex;align-items:center;min-width:0}select{font:600 14px "Segoe UI",system-ui;color:var(--texto);background:var(--alto);border:1px solid var(--linea);border-radius:10px;padding:9px;min-height:42px;width:100%;min-width:0}
-svg{display:block;width:100%;touch-action:pan-y}svg text{fill:var(--suave);font:12px "Segoe UI",system-ui}
-.caja{position:relative}.tip{position:absolute;top:0;pointer-events:none;background:var(--alto);border:1px solid var(--linea);border-radius:8px;padding:7px 10px;font-size:13px;white-space:nowrap}
-.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--linea);text-align:right;white-space:nowrap}th{color:var(--suave);font-size:13px;font-weight:600}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);white-space:normal;min-width:130px}tr:last-child>*{border-bottom:0}a{color:inherit}
-ul{margin:0;padding-left:20px}li{margin:6px 0}.mal{color:var(--mal)}.gana{font-weight:700;color:var(--oro)}
-@media(max-width:560px){h1{font-size:21px;white-space:nowrap}header button{padding:8px 11px;font-size:13px}header .f{flex-wrap:nowrap;gap:6px}.eleg{grid-template-columns:1fr}.cmp th,.cmp td{padding:8px 5px;white-space:normal;font-size:13px}.cmp td:first-child,.cmp th:first-child{min-width:78px;padding-left:0}.cmp th{vertical-align:bottom}.n{font-size:23px}.redes{gap:6px}.redes section{padding:10px 9px}section{padding:14px 12px}}
-</style></head><body><main id="m"><p>Cargando…</p></main>
+:root{--fondo:#0d181d;--panel:#14232a;--alto:#1c3039;--linea:#2a424c;--texto:#f3ead7;--suave:#a9b8b8;--oro:#f2b632;--ig:#e0559a;--tt:#2f86dc;--yt:#d97a1e;--mal:#ff9b8a;--s1:#338ced;--s2:#e76624;--s3:#00a888;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:15px/1.5 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+h1,h2,h3,.cifra,.marca{font-family:Bahnschrift,"Barlow Condensed","Arial Narrow",sans-serif;font-stretch:condensed;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:34px}h2{font-size:22px;margin-bottom:14px}h3{font-size:18px}
+nav{background:var(--panel);border-right:1px solid var(--linea);padding:18px 12px;position:sticky;top:0;height:100vh}
+.marca{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 6px 22px}.marca img{width:40px;border-radius:50%}
+nav a{display:flex;justify-content:space-between;padding:9px 12px;border-radius:9px;color:var(--suave);text-decoration:none;font-weight:600;margin-bottom:3px}
+nav a:hover{background:var(--alto);color:var(--texto)}nav a[aria-current]{background:var(--texto);color:#14232a}
+main{padding:26px 30px 60px;max-width:1240px;width:100%}
+.cab{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+button,select,input{font:inherit;color:var(--texto);background:var(--panel);border:1px solid var(--linea);border-radius:9px;padding:7px 13px;min-width:0}
+button{font-weight:600;cursor:pointer}button:hover{background:var(--alto)}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.fuerte{background:var(--oro);color:#1b1503;border-color:var(--oro)}.fuerte:hover{background:#ffca54}
+.caja{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:18px;margin-bottom:18px}
+.fila{display:grid;gap:14px;margin-bottom:18px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.fila .caja{margin:0}
+.tres{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cifra{font-size:40px;font-variant-numeric:tabular-nums}.suave{color:var(--suave)}.chico{font-size:13px}
+.punto{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:var(--c)}
+.barra{height:7px;border-radius:4px;background:var(--alto);margin-top:8px;overflow:hidden}.barra i{display:block;height:100%;background:var(--c);border-radius:4px}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--suave);font-size:13px;font-weight:600}th:first-child,td:first-child{text-align:left}td:first-child{white-space:normal;min-width:190px}tr:last-child td{border-bottom:0}.total td{font-weight:700}.sub td{padding-top:5px;padding-bottom:5px}.sub td:first-child{padding-left:62px}
+.con{display:flex;gap:12px;align-items:center}.con img,.sin{width:40px;height:60px;border-radius:6px;object-fit:cover;background:var(--alto);flex:none}
+a{color:var(--oro)}.enlace{background:none;border:0;padding:0;text-align:left;color:var(--texto)}.enlace:hover{background:none;text-decoration:underline}
+.grupo{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.grupo button[aria-pressed=true]{background:var(--oro);color:#1b1503;border-color:var(--oro)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.ficha{padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;border-radius:14px}
+.ficha .foto{aspect-ratio:9/13;background:var(--alto);display:grid;place-items:center;color:var(--suave);font-weight:400;padding:16px;text-align:center}.ficha img{width:100%;aspect-ratio:9/13;object-fit:cover;display:block}
+.ficha div.pie{padding:12px}.lista .rejilla{grid-template-columns:1fr;gap:8px}.lista .foto,.lista .ficha img{display:none}
+.et{display:inline-block;background:var(--alto);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;color:var(--suave);margin:6px 5px 0 0}
+.r{display:inline-block;border:1px solid var(--linea);border-radius:6px;font-size:11px;font-weight:700;padding:1px 7px;margin:7px 4px 0 0;color:var(--suave)}.r.si{background:var(--c);border-color:var(--c);color:#0b1215}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal>b{color:var(--suave);font-size:13px;text-align:center}
+.dia{background:var(--panel);border:1px solid var(--linea);border-radius:9px;min-height:104px;padding:6px;font-size:12px}.dia.otro{opacity:.4}.dia.hoy{border-color:var(--oro);border-width:2px}
+.ev{display:block;width:100%;text-align:left;border-radius:6px;padding:3px 6px;margin-top:4px;font-size:12px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0b1215;background:var(--c);border:1px solid var(--c)}.ev:hover{background:var(--c);filter:brightness(1.12)}
+.ev.plan{color:var(--texto);background:none;border:1px dashed var(--oro)}
+dialog{background:var(--fondo);color:var(--texto);border:1px solid var(--linea);border-radius:16px;padding:22px;width:min(1060px,94vw);max-height:92vh}dialog::backdrop{background:#000a}
+.det{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;margin-top:14px}.det video,.det .foto{width:100%;border-radius:12px;background:var(--alto);aspect-ratio:9/16}.det .foto{display:grid;place-items:center;color:var(--suave)}
+pre{white-space:pre-wrap;font:inherit;margin:6px 0 0;overflow-wrap:anywhere}.txt{border-top:1px solid var(--linea);padding:11px 0}.txt header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.man th,.man td{padding-left:6px;padding-right:6px}.man td:first-child{min-width:104px}.man input{width:56px;padding:4px 7px;text-align:right}.err{color:var(--mal)}
+.graf{position:relative}.graf svg{display:block;width:100%;height:120px;touch-action:pan-y}.globo{position:absolute;pointer-events:none;background:var(--texto);color:#14232a;border-radius:7px;padding:4px 9px;font-size:12.5px;font-weight:600;transform:translate(-50%,-100%);white-space:nowrap}
+#aviso{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--texto);color:#14232a;border-radius:10px;padding:10px 18px;font-weight:600;z-index:9}#aviso:empty{display:none}
+.reglas li{margin:5px 0}.reglas{max-width:820px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:110px;border-bottom:1px solid var(--linea)}.bars i{flex:1;height:100%;display:flex;align-items:flex-end}.bars i b{display:block;width:100%;background:var(--c);border-radius:4px 4px 0 0}.bars i:hover{background:var(--alto)}
+.ejes{display:flex;justify-content:space-between;margin-top:4px}.calor{display:grid;grid-template-columns:36px repeat(24,minmax(18px,1fr));gap:2px;min-width:560px;font-size:12px;color:var(--suave)}.calor i{height:22px;border-radius:4px}.calor i:hover{outline:2px solid var(--texto)}
+.globo.fijo{position:fixed;z-index:20}.boton{display:inline-grid;place-items:center;border:1px solid var(--linea);border-radius:9px;padding:7px 13px;font-weight:600;cursor:pointer}.boton input{position:absolute;opacity:0;width:1px;height:1px}.boton:focus-within{outline:2px solid var(--oro)}
+.minis{display:flex;gap:10px;flex-wrap:wrap}.minis button{padding:5px}.minis img{display:block;width:104px;aspect-ratio:9/16;object-fit:cover;border-radius:6px}.minis button[aria-pressed=true]{border-color:var(--oro);color:var(--oro)}.minis .boton{min-height:120px}
+.pasos li,.cons li{margin:7px 0}.cons{margin:0;padding-left:20px}.iz th,.iz td{text-align:left;white-space:normal}select{max-width:100%}
+@media(max-width:760px){body{display:block}nav{position:static;height:auto;border:0;padding:12px}.marca{margin-bottom:10px}nav div{display:flex;overflow-x:auto;gap:4px}nav a{white-space:nowrap;gap:6px}main{padding:16px 14px 50px}.det{grid-template-columns:minmax(0,1fr)}.det video,.det .foto{max-width:240px}.dia{min-height:66px}.ev{font-size:10px;padding:2px 3px}}
+.canales{display:grid;gap:5px;margin-bottom:18px}.canales button{display:flex;align-items:center;gap:9px;padding:6px 9px;text-align:left;font-size:14px;line-height:1.15}.canales img{width:28px;height:28px;border-radius:50%;flex:none}.canales button[aria-pressed=true]{border-color:var(--oro);color:var(--oro)}
+.pie-nav{margin-top:18px;font-size:13px;color:var(--suave);padding:0 6px}.pie-nav button{font-size:13px;margin-top:8px;width:100%}
+.det iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:12px;background:var(--alto)}.lienzo svg{display:block;width:100%;touch-action:pan-y}.lienzo svg text{fill:var(--suave);font:12px "Segoe UI",system-ui}
+.eleg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.eleg label{display:flex;align-items:center;min-width:0}.eleg select{width:100%}.eleg .punto,.ley .punto{flex:none}.ley{display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:8px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--alto);border:1px solid var(--linea);border-radius:8px;padding:7px 10px;font-size:13px;white-space:nowrap}.gana{font-weight:700;color:var(--oro)}.cmp th{white-space:normal}
+@media(max-width:760px){nav{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--linea)}.canales{grid-template-columns:1fr 1fr;margin-bottom:8px}.canales button{font-size:13px}.marca,.pie-nav{display:none}.eleg{grid-template-columns:1fr}.cmp th,.cmp td{padding:8px 5px;white-space:normal;font-size:13px}.cmp td:first-child,.cmp th:first-child{min-width:84px;padding-left:0}h1{font-size:28px}.cab{margin-bottom:14px}.fila{gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.fila.tres{grid-template-columns:1fr}.caja{padding:14px}.cifra{font-size:32px}dialog{padding:16px 14px}.det>*{min-width:0}.det input[type=datetime-local]{min-width:0}button,select,input{min-height:40px}.enlace,.ev{min-height:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones"><div class="canales" id="canales" role="group" aria-label="Canal"></div><div id="menu"></div><div class="pie-nav"><span id="cuando"></span><button data-copiarenlace>Copiar enlace para el celular</button></div></nav>
+<main id="m"><p class="suave">Cargando…</p></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="aviso" role="status"></div>
 <script>
-const R={yt:'YouTube',ig:'Instagram',tt:'TikTok'},m=document.getElementById('m'),C=['--s1','--s2','--s3'],MAX=3
-const NOM={propio:'Así Se Construía',militar:'Militar por Dentro',amigo:'Pieza por Pieza'},PROPIOS=['propio','militar']
-let canal=PROPIOS.includes(localStorage.panelc)?localStorage.panelc:'propio',E,red='yt',rango=3,sel={},guardada
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=new Intl.NumberFormat('es-AR'),N=x=>x==null?'–':nf.format(Math.round(x)),D=x=>x==null?'–':x.toFixed(1).replace('.',',')
-const hace=s=>s<90?'recién':s<5400?`hace ${Math.round(s/60)} min`:s<172800?`hace ${Math.round(s/3600)} h`:`hace ${Math.round(s/86400)} días`,edad=h=>h<1.5?`${Math.round(h*60)} min`:h<48?`${D(h)} h`:`${D(h/24)} días`
+const R={ig:['Instagram','IG'],tt:['TikTok','TT'],yt:['YouTube','YT']},RR=Object.keys(R),$=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),n=x=>x==null?'—':x.toLocaleString('es-AR');
+const f=(d,o={day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})=>d?new Date(d).toLocaleString('es-AR',{hour12:false,...o}).replace(',',''):'—';
+const ESTADOS={planificado:'Guion listo',produccion:'En producción',listo:'Listo para publicar'};
+const aviso=$('#aviso');let E,D,canal=localStorage.panelc=='militar'?'militar':'propio',abierto=null,ocupado=false,vista={redes:[...RR],modo:'video',orden:'nuevas',filtro:'todos',serie:'',vorden:'recientes',busca:'',lista:false,mes:0,rv:'todos',rango:'24'};
+const cifra=(v,r,c)=>{const p=v.redes[r];if(!p)return null;const a=D.estado[r]?.videos?.[p.id]?.[c];return v.manual?.[r]?.[c]??a??null};
+const suma=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0):null};
+const total=(v,c,rs=RR)=>suma(rs.map(r=>cifra(v,r,c)));
+const salio=v=>RR.some(r=>v.redes[r]),fecha=v=>RR.map(r=>v.redes[r]?.fecha).filter(Boolean).sort((a,b)=>new Date(a)-new Date(b))[0];
+const tipo=v=>salio(v)?'publicados':v.plan?'programados':v.estado=='listo'?'porpublicar':v.estado=='produccion'?'produccion':'planificados';
+const NT={porpublicar:'por publicar',programados:'con fecha',publicados:'ya salieron',produccion:'en producción',planificados:'con guion listo'};
+const totalRed=(r,c)=>suma(D.videos.map(v=>cifra(v,r,c)));
+const punto=r=>`<span class="punto" style="--c:var(--${r})"></span>`;
+const insignias=v=>RR.map(r=>`<span class="r ${v.redes[r]?'si':''}" style="--c:var(--${r})" title="${R[r][0]}: ${v.redes[r]?'publicado':'sin publicar'}">${R[r][1]}</span>`).join('');
+const etiqueta=v=>{const k=RR.filter(r=>v.redes[r]).length;return k==3?'✓ En las tres':k?`En ${k} de 3 redes`:v.plan?'⏰ '+f(v.plan):ESTADOS[v.estado]};
+const mini=v=>v.portada?foto(v.portada):'<span class="sin"></span>';
+const abrir=v=>`data-abrir="${v.id}"`;
+const botonLeer=()=>`<button data-leer class="fuerte" ${ocupado?'disabled':''}>${ocupado?'Leyendo…':'Actualizar ahora'}</button>`;
+const estadoRed=r=>{const s=D.estado[r]||{};return s.error?`<span class="err" title="${e(s.error)}">No se pudo leer. Última cifra: ${f(s.leido)}</span>`:`Leído ${f(s.leido)}`};
+
+function grafico(r){
+  const w=Object.values(E.canales[canal]?.[r]?.videos||{}).filter(x=>x.p.length),ini=Math.max(0,...w.map(x=>x.p[0][0]-x.fecha>7200?x.p[0][0]:0)),ts=[...new Set(w.flatMap(x=>x.p.map(q=>q[0])))].filter(t=>t>=ini).sort((a,b)=>a-b);if(ts.length&&D.estado[r].leido>ts.at(-1)*1e3)ts.push(D.estado[r].leido/1e3);
+  const p=ts.map(t=>[t*1e3,w.reduce((s,x)=>s+(x.p.findLast(q=>q[0]<=t)?.[1]||0),0)]);
+  if(p.length<2)return`<p class="suave chico">La curva aparece con la segunda lectura.</p>`;
+  const W=320,H=120,a=p[0][0],b=p.at(-1)[0],mx=Math.max(1,...p.map(x=>x[1])),X=t=>6+(t-a)/(b-a||1)*(W-16),Y=v=>H-20-v/mx*(H-38);
+  return`<div class="graf" data-p='${JSON.stringify(p.map(x=>[X(x[0])/W,Y(x[1]),x[0],x[1]]))}'><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Vistas en ${R[r][0]}: de ${n(p[0][1])} a ${n(p.at(-1)[1])}"><line x1="0" x2="${W}" y1="${H-20}" y2="${H-20}" stroke="var(--linea)" vector-effect="non-scaling-stroke"/><polyline fill="none" stroke="var(--${r})" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${p.map(x=>X(x[0]).toFixed(1)+','+Y(x[1]).toFixed(1)).join(' ')}"/></svg><div class="suave chico" style="display:flex;justify-content:space-between;margin-top:-18px"><span>${f(a)}</span><span>${f(b)}</span></div></div>`}
+
+const P={
+resumen(){
+  const c=k=>D.videos.filter(v=>tipo(v)==k).length,N=D.videos.length,top=D.videos.filter(v=>total(v,'vistas')).sort((a,b)=>total(b,'vistas')-total(a,'vistas')).slice(0,5);
+  const listos=D.videos.filter(v=>v.estado=='listo'&&RR.some(r=>!v.redes[r])),prox=D.videos.filter(v=>v.plan&&!salio(v)).sort((a,b)=>new Date(a.plan)-new Date(b.plan));
+  const falta=D.videos.filter(v=>!salio(v)).map(v=>[v,[v.estado!='listo'&&'video',!v.portada&&'portada',!v.textos.ig&&'textos'].filter(Boolean)]).filter(x=>x[1].length);
+  const subs=D.estado.yt?.seguidores,vy=totalRed('yt','vistas')||0;
+  return`<div class="cab"><h1>Resumen</h1><div class="con"><span class="suave chico">Leído hace <span data-desde="${E.t*1e3}">${dura(Date.now()-E.t*1e3)}</span></span>${botonLeer()}</div></div>
+  <div class="fila"><div class="caja"><div class="cifra">${n(suma(RR.map(r=>totalRed(r,'vistas')))||0)}</div><div class="suave">vistas en total</div></div>${Object.keys(NT).map(k=>`<div class="caja"><div class="cifra">${c(k)}</div><div class="suave">${NT[k]}</div></div>`).join('')}</div>
+  ${consejos()}
+  <div class="caja"><h2>Avance por red</h2><div class="fila tres" style="margin:0">${RR.map(r=>{const k=D.videos.filter(v=>v.redes[r]).length;return`<div><b>${R[r][0]}</b><div class="suave chico">${k} de ${N} publicados</div><div class="barra" style="--c:var(--${r})"><i style="width:${k/N*100}%"></i></div></div>`}).join('')}</div></div>
+  <div class="caja"><h2>Analíticas</h2><div class="tabla"><table><tr><th>Red<th>Vistas<th>Vistas/h<th>Likes<th>Comentarios<th>Compartidos<th>Seguidores<th>Estado</tr>${RR.map(r=>`<tr><td>${punto(r)}<b>${R[r][0]}</b><td>${n(totalRed(r,'vistas'))}<td>${red1(suma(D.videos.flatMap(v=>pubs(v,[r])).map(x=>ritmoAhora(...x))))}<td>${n(r=='tt'?D.estado.tt?.likes_cuenta??totalRed(r,'likes'):totalRed(r,'likes'))}<td>${n(totalRed(r,'comentarios'))}<td>${n(totalRed(r,'compartidos'))}<td>${n(D.estado[r]?.seguidores)}<td class="suave chico">${estadoRed(r)}</tr>`).join('')}</table></div></div>
+  <div class="caja"><h2>Los más vistos</h2>${top.map(v=>`<div class="con" style="margin:8px 0">${mini(v)}<button class="enlace" ${abrir(v)}>${e(v.titulo)}</button><span class="et" style="margin:0 0 0 auto">${n(total(v,'vistas'))} vistas</span></div>`).join('')||'<p class="suave">Todavía no hay vistas.</p>'}</div>
+  <div class="caja"><h2>Camino a cobrar en YouTube</h2><div class="fila tres" style="margin:0">${[['Suscriptores',subs,1000],['Vistas de Shorts en 90 días',vy,20e6]].map(([t,x,m])=>`<div><b>${t}</b><div class="suave chico">${n(x)} de ${n(m)}</div><div class="barra" style="--c:var(--oro)"><i style="width:${Math.min(100,(x||0)/m*100)}%"></i></div></div>`).join('')}</div><p class="suave chico" style="margin-bottom:0">Requisitos desde el 1 de febrero de 2027. En lugar de las vistas también valen 8.000 horas vistas en un año. Mientras el canal tenga menos de 90 días cuentan todas las vistas; después, el dato exacto está en YouTube Studio.</p></div>
+  <div class="caja"><h2>Para publicar ahora</h2>${listos.map(fila).join('')||'<p class="suave" style="margin:0">No queda ningún video terminado sin publicar.</p>'}</div>
+  <div class="caja"><h2>Próximas fechas</h2>${prox.map(fila).join('')||'<p class="suave" style="margin:0">No hay fechas puestas. Abre un video y elige cuándo sale.</p>'}</div>
+  <div class="caja"><h2>Les falta algo</h2>${falta.map(([v,x])=>`<div style="margin:7px 0"><button class="enlace" ${abrir(v)}>${e(v.titulo)}</button><div class="suave chico">falta ${x.join(', ')}</div></div>`).join('')||'<p class="suave" style="margin:0">Todo completo.</p>'}</div>`},
+redes(){
+  const rs=vista.redes,pub=D.videos.filter(v=>rs.some(r=>v.redes[r])),K=['vistas','alcance','likes','comentarios','compartidos','guardados'];
+  const fr=(v,r,sub)=>`<tr class="${sub?'sub':''}"><td>${sub?'':`<b>${e(v.titulo)}</b><br>`}${punto(r)}<a href="${e(v.redes[r].url)}" target="_blank" rel="noopener">${R[r][0]}</a> <span class="suave chico">${f(v.redes[r].fecha)} · hace ${hace(v.redes[r].fecha)}</span><td>${red1(ritmoAhora(r,v.redes[r].id))}${K.map(k=>`<td>${n(cifra(v,r,k))}`).join('')}</tr>`;
+  const ord=(a,b)=>vista.orden=='nuevas'?new Date(b[1])-new Date(a[1]):b[vista.orden=='vistas'?2:3]-a[vista.orden=='vistas'?2:3];
+  let filas=vista.modo=='video'?pub.map(v=>[`<tr class="total"><td><div class="con">${mini(v)}<button class="enlace" ${abrir(v)}><b>${e(v.titulo)}</b></button></div><td>${red1(suma(pubs(v,rs).map(x=>ritmoAhora(...x))))}${K.map(k=>`<td>${n(total(v,k,rs))}`).join('')}</tr>`+rs.filter(r=>v.redes[r]).map(r=>fr(v,r,1)).join(''),fecha(v),total(v,'vistas',rs)||0,total(v,'likes',rs)||0])
+    :pub.flatMap(v=>rs.filter(r=>v.redes[r]).map(r=>[fr(v,r),v.redes[r].fecha,cifra(v,r,'vistas')||0,cifra(v,r,'likes')||0]));
+  const sueltos=RR.flatMap(r=>Object.entries(D.estado[r]?.videos||{}).filter(([i])=>!D.videos.some(v=>v.redes[r]?.id==i)&&!D.pruebas.some(p=>p.red==r&&p.opciones.includes(i))).map(([i,x])=>[r,x]));
+  return`<div class="cab"><h1>En las redes</h1>${botonLeer()}</div>
+  <div class="fila tres">${RR.map(r=>`<div class="caja"><div class="cifra">${n(totalRed(r,'vistas')??0)}</div><div>${punto(r)}vistas en ${R[r][0]}</div><div class="suave chico" style="margin-bottom:10px">${(k=>k+(k==1?' publicado':' publicados'))(D.videos.filter(v=>v.redes[r]).length)} · ${n(D.estado[r]?.seguidores)} seguidores<br>${estadoRed(r)}</div>${grafico(r)}</div>`).join('')}</div>
+  <div class="grupo">${RR.map(r=>`<button data-red="${r}" aria-pressed="${rs.includes(r)}">${R[r][0]}</button>`).join('')}<span style="width:14px"></span>${opc('modo',{video:'Por video',pub:'Por publicación'})}<span style="width:14px"></span>${opc('orden',{nuevas:'Más nuevas',vistas:'Más vistas',likes:'Más likes'})}</div>
+  <div class="caja tabla"><table><tr><th>Publicación<th>Vistas/h<th>Vistas<th>Alcance<th>Likes<th>Comentarios<th>Compartidos<th>Guardados</tr>${filas.sort(ord).map(x=>x[0]).join('')||'<tr><td colspan=8>Nada publicado en estas redes.</tr>'}</table></div>
+  ${sueltos.length?`<div class="caja"><h2>Publicaciones sin asociar</h2><p class="suave">Están en tu cuenta, pero no sé a qué video corresponden.</p>${sueltos.map(([r,x])=>`<div class="con" style="margin:9px 0;flex-wrap:wrap">${punto(r)}<a href="${e(x.url)}" target="_blank" rel="noopener">${e((x.titulo||'Sin texto').slice(0,70))}</a><select data-asociar="${e(x.url)}" aria-label="Asociar a un video"><option value="">Asociar a…</option>${D.videos.filter(v=>!v.redes[r]).map(v=>`<option value="${v.id}">${e(v.titulo)}</option>`).join('')}</select></div>`).join('')}</div>`:''}
+  <p class="suave chico">Vistas, likes y seguidores se leen solos cada ${D.cada} minutos, aunque tu computadora esté apagada. Una raya (—) es un dato que la red no muestra en público: puedes copiarlo desde la app y anotarlo al abrir el video.</p>`},
+videos(){
+  const F={todos:'Todos',porpublicar:'Por publicar',programados:'Con fecha',publicados:'Publicados',produccion:'En producción',planificados:'Guion listo'},c=k=>D.videos.filter(v=>k=='todos'||tipo(v)==k).length,q=vista.busca.toLowerCase();
+  let l=D.videos.filter(v=>(vista.filtro=='todos'||tipo(v)==vista.filtro)&&(!vista.serie||v.serie==vista.serie)&&(!q||(v.titulo+' '+v.guion.join(' ')).toLowerCase().includes(q)));
+  if(vista.vorden=='titulo')l=[...l].sort((a,b)=>a.titulo.localeCompare(b.titulo));if(vista.vorden=='vistos')l=[...l].sort((a,b)=>(total(b,'vistas')||0)-(total(a,'vistas')||0));
+  return`<div class="cab"><h1>Videos</h1><div class="grupo" style="margin:0"><input id="busca" type="search" placeholder="Buscar en título o guion" aria-label="Buscar" value="${e(vista.busca)}"><select data-sel="serie" aria-label="Serie"><option value="">Todas las series</option>${[...new Set(D.videos.map(v=>v.serie))].map(s=>`<option ${s==vista.serie?'selected':''}>${e(s)}</option>`).join('')}</select><select data-sel="vorden" aria-label="Orden">${Object.entries({recientes:'En orden de salida',titulo:'Por título',vistos:'Más vistos'}).map(([k,t])=>`<option value="${k}" ${k==vista.vorden?'selected':''}>${t}</option>`).join('')}</select><button data-lista>${vista.lista?'Ver con portadas':'Ver como lista'}</button></div></div>
+  <div class="grupo">${Object.entries(F).map(([k,t])=>`<button data-op="filtro:${k}" aria-pressed="${vista.filtro==k}">${t} · ${c(k)}</button>`).join('')}</div>
+  <div class="${vista.lista?'lista':''}"><div class="rejilla">${l.map(v=>`<button class="ficha" ${abrir(v)}>${v.portada?foto(v.portada):`<div class="foto">${ESTADOS[v.estado]}</div>`}<div class="pie">${e(v.titulo)}<br><span class="et">${etiqueta(v)}</span>${v.duracion?`<span class="et">${Math.floor(v.duracion/60)}:${String(v.duracion%60).padStart(2,0)}</span>`:''}${salio(v)?`<span class="et">${n(total(v,'vistas'))} vistas</span><span class="et">hace ${hace(fecha(v))}</span>`:''}<br>${insignias(v)}</div></button>`).join('')||'<p class="suave">Ningún video coincide.</p>'}</div></div>`},
+calendario(){
+  const h=new Date(),m=new Date(h.getFullYear(),h.getMonth()+vista.mes,1),ini=new Date(m);ini.setDate(1-(m.getDay()+6)%7);
+  const clave=d=>new Date(d).toDateString(),ev={};
+  D.videos.forEach(v=>{RR.forEach(r=>{const p=v.redes[r];if(p)(ev[clave(p.fecha)]??=[]).push([p.fecha,`<button class="ev" style="--c:var(--${r})" ${abrir(v)} title="${R[r][0]}: ${e(v.titulo)}">${R[r][1]} ${f(p.fecha,{hour:'2-digit',minute:'2-digit'})} ${e(v.titulo)}</button>`])});if(v.plan&&!salio(v))(ev[clave(v.plan)]??=[]).push([v.plan,`<button class="ev plan" ${abrir(v)} title="${e(v.titulo)}">${f(v.plan,{hour:'2-digit',minute:'2-digit'})} ${e(v.titulo)}</button>`])});
+  let dias='';const sem=Math.ceil(((m.getDay()+6)%7+new Date(m.getFullYear(),m.getMonth()+1,0).getDate())/7);
+  for(let i=0;i<sem*7;i++){const d=new Date(ini);d.setDate(ini.getDate()+i);const b=[1,4,5,6].includes(d.getDay());dias+=`<div class="dia ${d.getMonth()!=m.getMonth()?'otro':''} ${clave(d)==clave(h)?'hoy':''}"><b>${d.getDate()}</b>${b?' <span class="suave" title="Buen día para publicar, a las 20:00">★</span>':''}${(ev[clave(d)]||[]).sort((a,b)=>new Date(a[0])-new Date(b[0])).map(x=>x[1]).join('')}</div>`}
+  const t=m.toLocaleDateString('es-AR',{month:'long',year:'numeric'});
+  return`<div class="cab"><h1>${t[0].toUpperCase()+t.slice(1)}</h1><div class="grupo" style="margin:0"><button data-mes="-1" aria-label="Mes anterior">←</button><button data-mes="0">Hoy</button><button data-mes="1" aria-label="Mes siguiente">→</button></div></div><div class="cal">${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(x=>`<b>${x}</b>`).join('')}${dias}</div>
+  <p class="suave chico">Color lleno: publicado. Borde punteado: fecha que pusiste tú. Es un recordatorio: esa fecha no publica el video sola. ★ Los mejores días según la guía del canal, a las 20:00.</p>`},
+series(){
+  return`<div class="cab"><h1>Series</h1></div>`+[...new Set(D.videos.map(v=>v.serie))].map(s=>{const l=D.videos.filter(v=>v.serie==s);return`<div class="caja"><h2 style="margin-bottom:4px">${e(s)}</h2><p class="suave" style="margin-top:0">${l.filter(v=>v.estado=='listo').length} de ${l.length} terminados · ${l.filter(v=>RR.every(r=>v.redes[r])).length} en las tres redes</p>${l.map(fila).join('')}</div>`}).join('')},
+reglas(){return`<div class="reglas"><div class="cab"><h1>Reglas para publicar</h1></div>
+<div class="caja"><h2>Para las tres</h2><ul><li>Un texto distinto para cada red. La primera línea dice de qué trata, con las palabras que alguien buscaría.</li><li>De 3 a 5 hashtags del tema, al final. Nada de #viral ni #parati.</li><li>Los textos no mencionan la IA.</li><li>Sube siempre el archivo original, sin marcas de agua de otra red.</li><li>Portada de 1080×1920, con 2 a 5 palabras lejos de los bordes.</li></ul></div>
+<div class="caja"><h2>${punto('ig')}Instagram</h2><ul><li>De 2 a 4 líneas. Cierra con "Mándaselo a ese amigo que…": los compartidos ayudan a que se muestre más.</li><li>La etiqueta de IA es obligatoria para fotos y videos realistas.</li></ul></div>
+<div class="caja"><h2>${punto('tt')}TikTok</h2><ul><li>De 1 a 3 líneas, y una pregunta fácil de contestar en comentarios.</li><li>El interruptor "Contenido generado por IA" se decide antes de publicar: después no se puede quitar. TikTok pide etiquetar lo hecho por completo con IA y puede limitar lo realista sin etiquetar.</li></ul></div>
+<div class="caja"><h2>${punto('yt')}YouTube</h2><ul><li>Título de 60 caracteres o menos, con las palabras clave al principio.</li><li>Descripción de 2 a 5 frases, única por video.</li><li>"No, no está creado para niños".</li><li>Para poner portada propia, el canal necesita el teléfono verificado en youtube.com/verify.</li></ul></div>
+<div class="caja"><h2>Cuándo publicar y qué mirar</h2><ul><li>Lunes, jueves, viernes y sábado a las 20:00 de Argentina.</li><li>Juzga cada video a las 48 horas y a los 7 días, nunca la primera noche. Al abrir un video publicado ves esas dos cifras.</li><li>Después de los primeros siete, haz tres parecidos a los dos mejores y deja la línea del peor.</li></ul></div></div>`}};
+const opc=(k,o)=>Object.entries(o).map(([v,t])=>`<button data-op="${k}:${v}" aria-pressed="${vista[k]==v}">${t}</button>`).join('');
+const fila=v=>`<div class="con" style="margin:9px 0">${mini(v)}<div><button class="enlace" ${abrir(v)}><b>${e(v.titulo)}</b></button><br><span class="et" style="margin-top:2px">${etiqueta(v)}</span>${insignias(v)}</div></div>`;
+
+const hito=(v,h)=>{const x=pubs(v).map(p=>Date.now()<nace(...p)+h*HORA?-1:aEdad(...p,h));return x.includes(-1)?'todavía no':x.includes(null)?'sin lectura en ese momento':n(Math.round(suma(x)))+' vistas'};
+function detalle(){
+  const v=D.videos.find(x=>x.id==abierto),T=v.textos,C=['likes','comentarios','compartidos','guardados','alcance','quedaron'];
+  const txt=(t,k)=>T[k]?`<div class="txt"><header><b>${t}</b><button data-copiar="${k}">Copiar</button></header><pre>${e(T[k])}</pre></div>`:'';
+  document.body.append(aviso);$('#dlg').innerHTML=`<div class="cab" style="margin:0"><h2 id="dt" style="margin:0;font-size:27px">${e(v.titulo)}</h2><button data-cerrar>Cerrar</button></div>
+  <div class="det"><div>${v.redes.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${e(v.redes.yt.id)}" title="${e(v.titulo)}" allow="encrypted-media;fullscreen;picture-in-picture" allowfullscreen loading="lazy"></iframe>`:v.portada?foto(v.portada,'style="width:100%;border-radius:12px"'):`<div class="foto">${ESTADOS[v.estado]}</div>`}
+  <p><label>Estado<br><select data-cambio="estado" style="width:100%">${Object.entries(ESTADOS).map(([k,t])=>`<option value="${k}" ${k==v.estado?'selected':''}>${t}</option>`).join('')}</select></label></p>${salio(v)?'':`<p><label>Fecha de salida<br><input type="datetime-local" data-cambio="plan" value="${v.plan?v.plan.slice(0,16):''}" style="width:100%"></label></p>`}
+  ${salio(v)?`<p class="chico"><b>Publicado hace:</b> ${hace(fecha(v))}<br><b>Primera hora:</b> ${hito(v,1)}<br><b>24 horas:</b> ${hito(v,24)}<br><b>A las 48 horas:</b> ${hito(v,48)}<br><b>A los 7 días:</b> ${hito(v,168)}</p>`:''}</div>
+  <div><h3>Publicaciones</h3><div class="tabla man"><table><tr><th>Red<th>Vistas${C.map(c=>`<th>${c=='quedaron'?'<span title="De cada 100 personas a las que les apareció, cuántas se quedaron a verlo">Se quedó %</span>':c[0].toUpperCase()+c.slice(1)}`).join('')}</tr>${RR.map(r=>v.redes[r]?`<tr><td>${punto(r)}<a href="${e(v.redes[r].url)}" target="_blank" rel="noopener">${R[r][0]}</a><td>${n(cifra(v,r,'vistas'))}${C.map(c=>{const auto=D.estado[r]?.videos?.[v.redes[r].id]?.[c],hay=v.manual?.[r]?.[c];return`<td>${auto!=null&&hay==null?n(auto):`<input inputmode="numeric" data-manual="${r}:${c}" value="${hay??''}" placeholder="—" aria-label="${c} en ${R[r][0]}">`}`}).join('')}</tr>`:`<tr><td colspan="8" class="suave">${punto(r)}${R[r][0]}: sin publicar</tr>`).join('')}</table></div>
+  ${RR.some(r=>!v.redes[r])?`<p><input id="enl" type="url" placeholder="Pega aquí el enlace cuando lo publiques" aria-label="Enlace de la publicación" style="width:70%"> <button data-enlace>Guardar</button></p>`:''}
+  <h3 style="margin-top:20px">Textos para copiar</h3>${txt('YouTube, título','yt_titulo')}${txt('YouTube, descripción','yt_desc')}${txt('TikTok','tt')}${txt('Instagram','ig')}
+  <details class="txt"><summary><b>Guion</b></summary><pre>${e(v.guion.join('\n'))}</pre></details></div></div>`;fotos()}
+
+// ---------- Ritmo: cuándo llegan las vistas ----------
+const MIN=6e4,HORA=36e5,HUECO=90*MIN;let memo={};
+const pubs=(v,rs=RR)=>rs.filter(r=>v.redes[r]).map(r=>[r,v.redes[r].id]);
+const nace=(r,i)=>+new Date(D.estado[r]?.videos?.[i]?.fecha||D.videos.map(v=>v.redes[r]).find(p=>p?.id==i)?.fecha);
+function serie(r,i){return memo[r+i]??=(()=>{const n0=nace(r,i),p=[[n0,0]];const w=E.canales[canal]?.[r]?.videos?.[i],f=D.estado[r]?.leido;(w?.p||[]).forEach(([t,x])=>{t*=1e3;if(t>n0)p.push([t,Math.max(x||0,p.at(-1)[1])])});if(f>p.at(-1)[0]&&p.length>1)p.push([f,p.at(-1)[1]]);return p})()}
+// Vistas hora por hora. Lo que llegó entre dos lecturas separadas por más de 90 minutos no tiene hora conocida.
+function porHora(r,i){return memo['h'+r+i]??=(()=>{const m=new Map,p=serie(r,i);let sin=0;for(let k=1;k<p.length;k++){const[a,x]=p[k-1],[b,y]=p[k];if(y==x)continue;if(b-a>HUECO){sin+=y-x;continue}
+  for(let h=Math.floor(a/HORA)*HORA;h<b;h+=HORA){const parte=(Math.min(b,h+HORA)-Math.max(a,h))/(b-a);m.set(h,(m.get(h)||0)+(y-x)*parte)}}return{m,sin}})()}
+function vistasEn(r,i,t){const p=serie(r,i),k=p.findIndex(x=>x[0]>=t);if(k<0||t<p[0][0])return null;if(!k)return 0;const[a,x]=p[k-1],[b,y]=p[k];return b-a>Math.max(HUECO,(t-p[0][0])*.1)?null:x+(y-x)*(t-a)/(b-a)}
+const aEdad=(r,i,h)=>vistasEn(r,i,nace(r,i)+h*HORA);
+function ritmoAhora(r,i,atras=0){const p=serie(r,i),fin=p.at(-1)[0]-atras*HORA,ini=Math.max(p[0][0],fin-HORA);if(fin-ini<30*MIN)return null;const a=vistasEn(r,i,ini),b=vistasEn(r,i,fin);return a==null||b==null?null:(b-a)/((fin-ini)/HORA)}
+const red1=x=>x==null?'—':n(x<10?Math.round(x*10)/10:Math.round(x));
+const dura=ms=>{const m=Math.max(0,Math.floor(ms/MIN)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d>=7?`${d} días`:d?`${d} ${d==1?'día':'días'} ${h} h`:h?`${h} h ${m%60} min`:`${m} min`};
+const hace=x=>`<span data-desde="${+new Date(x)}">${dura(Date.now()-new Date(x))}</span>`;
+const elegidas=()=>D.videos.filter(v=>salio(v)&&(vista.rv=='todos'||v.id==vista.rv)).flatMap(v=>pubs(v,vista.redes));
+const RANGOS={24:['24 horas',1],72:['3 días',3],168:['7 días',6]};
+
+function barras(r){
+  const N=+vista.rango,paso=RANGOS[N][1]*HORA,ps=elegidas().filter(x=>x[0]==r),z=new Date().getTimezoneOffset()*MIN,fin=Math.ceil((Date.now()-z)/paso)*paso+z,c=Array.from({length:N*HORA/paso},(_,k)=>[fin-N*HORA+k*paso,0]);
+  let sin=0;ps.forEach(([,i])=>{const x=porHora(r,i);sin+=x.sin;x.m.forEach((v,h)=>{const k=Math.floor((h-c[0][0])/paso);if(c[k])c[k][1]+=v})});
+  const mx=Math.max(1,...c.map(x=>x[1])),tot=c.reduce((a,x)=>a+x[1],0),et=(t)=>f(t,N==24?{hour:'2-digit',minute:'2-digit'}:{weekday:'short',hour:'2-digit',minute:'2-digit'});
+  return`<div class="caja"><div>${punto(r)}<b>${R[r][0]}</b> <span class="suave chico">· ${n(Math.round(tot))} en ${RANGOS[N][0]}</span></div><div class="suave chico" style="text-align:right">máx. ${red1(mx==1&&!tot?0:mx)}</div>
+  <div class="bars" style="--c:var(--${r})">${c.map(([t,x])=>`<i data-g="${et(t)} a ${f(t+paso,{hour:'2-digit',minute:'2-digit'})}: ${red1(x)} vistas"><b style="height:${x?Math.max(2,x/mx*100):0}%"></b></i>`).join('')}</div><div class="ejes suave chico"><span>${et(c[0][0])}</span><span>ahora</span></div>
+  ${sin?`<p class="suave chico" style="margin:8px 0 0">${n(Math.round(sin))} vistas llegaron antes de que empezara a medir esta cuenta: no sé a qué hora.</p>`:''}</div>`}
+function calor(){
+  const g=Array.from({length:7},()=>Array(24).fill(0)),dias=new Set;elegidas().forEach(([r,i])=>porHora(r,i).m.forEach((x,h)=>{const d=new Date(+h);g[(d.getDay()+6)%7][d.getHours()]+=x;dias.add(d.toDateString())}));
+  const todo=g.flat(),mx=Math.max(1,...todo),k=todo.indexOf(Math.max(...todo)),DD=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  return`<p class="suave" style="margin-top:0">${dias.size<3?`Llevo ${dias.size} ${dias.size==1?'día':'días'} de lecturas. Con menos de una semana, esto solo muestra a qué hora publicaste.`:`Tu mejor momento hasta ahora: <b style="color:var(--texto)">${DD[Math.floor(k/24)]} de ${k%24}:00 a ${(k%24+1)%24}:00</b>.`}</p>
+  <div class="tabla"><div class="calor"><span></span>${Array.from({length:24},(_,h)=>`<span>${h%3?'':h}</span>`).join('')}${g.map((f_,d)=>`<span>${DD[d]}</span>`+f_.map((x,h)=>`<i data-g="${DD[d]} ${h}:00: ${red1(x)} vistas" style="background:${x?`color-mix(in oklab,var(--oro) ${Math.round(18+82*x/mx)}%,var(--alto))`:'var(--alto)'}"></i>`).join('')).join('')}</div></div>`}
+const ORIGEN={SHORTS:'Feed de Shorts',YT_SEARCH:'Búsqueda',YT_CHANNEL:'Página del canal',SUBSCRIBER:'Inicio y suscripciones',RELATED_VIDEO:'Videos sugeridos',EXT_URL:'Otros sitios',NO_LINK_OTHER:'Directo',NOTIFICATION:'Notificaciones',HASHTAGS:'Hashtags',YT_OTHER_PAGE:'Otras páginas de YouTube'};
+function soloDueno(v){
+  if(D.google!='conectado')return`<div class="caja"><h2>Retención y origen de las vistas</h2><p class="suave" style="margin:0">En qué segundo se van, cuántos suscriptores trae cada video y de dónde llegan las vistas solo lo ve el dueño del canal. Aparece cuando YouTube entregue los datos de este canal.</p></div>`;
+  const a=D.analitica,x=v&&a?.videos?.[v.redes.yt?.id];
+  if(!x)return`<div class="caja"><h2>Retención y origen de las vistas</h2><p class="suave" style="margin:0">${a?.error?`<span class="err">${e(a.error)}</span>`:v?'YouTube entrega estos datos con uno a tres días de demora. Todavía no hay para este video.':'Elige un video arriba.'}</p></div>`;
+  const t=x.origen.reduce((s,o)=>s+o[1],0)||1,q=x.retencion,my=Math.max(1,...q.map(p=>p[1])),seg=v.duracion||0;
+  return`<div class="caja"><h2>Retención y origen en YouTube</h2><div class="fila">${[[red1(x.averageViewPercentage)+' %','visto en promedio'],[red1(x.averageViewDuration)+' s','duración media'],[n(x.engagedViews),'vistas con interés'],[n(x.subscribersGained),'suscriptores ganados'],[n(x.shares),'compartidos']].map(([c,l])=>`<div><div class="cifra" style="font-size:30px">${c}</div><div class="suave chico">${l}</div></div>`).join('')}</div>
+  ${q.length?`<b>Cuántos siguen mirando</b><div class="bars" style="--c:var(--yt)">${q.map(([p,w])=>`<i data-g="${seg?`segundo ${Math.round(p*seg)}`:Math.round(p*100)+' %'}: ${Math.round(w*100)} %"><b style="height:${w/my*100}%"></b></i>`).join('')}</div><div class="ejes suave chico"><span>inicio</span><span>final</span></div>`:''}
+  <p style="margin-bottom:4px"><b>De dónde llegan</b></p>${x.origen.slice(0,6).map(([o,k])=>`<div class="con chico"><span style="width:170px">${ORIGEN[o]||o}</span><div class="barra" style="--c:var(--yt);flex:1;margin:0"><i style="width:${k/t*100}%"></i></div><span>${Math.round(k/t*100)} %</span></div>`).join('')}<p class="suave chico" style="margin-bottom:0">Leído ${f(a.leido)}.${a.error?` <span class="err">${e(a.error)}</span>`:''}</p></div>`}
+P.ritmo=()=>{
+  const vs=D.videos.filter(salio);if(!vs.length)return'<h1>Ritmo</h1><p class="suave">Aparece cuando publiques el primer video.</p>';if(vista.rv!='todos'&&!vs.some(v=>v.id==vista.rv))vista.rv='todos';
+  const v=vista.rv=='todos'?vs.length==1?vs[0]:null:vs.find(x=>x.id==vista.rv),ps=elegidas(),va=suma(ps.map(x=>ritmoAhora(...x))),ant=suma(ps.map(x=>ritmoAhora(...x,1)));
+  const horas=new Map;ps.forEach(x=>porHora(...x).m.forEach((y,h)=>horas.set(h,(horas.get(h)||0)+y)));const mejor=[...horas].sort((a,b)=>b[1]-a[1])[0],tv=suma(ps.map(x=>serie(...x).at(-1)[1]))||0,tl=suma(ps.map(([r,i])=>D.estado[r].videos[i]?.likes))||0;
+  const meta=[100,500,1e3,5e3,1e4,5e4,1e5,1e6],cruce=(x,m)=>{const p=serie(...x),k=p.findIndex(y=>y[1]>=m);if(k<1)return null;const[a,b]=[p[k-1],p[k]];return a[0]+(b[0]-a[0])*(m-a[1])/(b[1]-a[1])-p[0][0]},prox=meta.find(m=>m>tv);
+  const E=[1,3,6,24,48,168],filas=vs.flatMap(w=>pubs(w,vista.redes).map(x=>[w,x]));
+  return`<div class="cab"><h1>Ritmo</h1>${botonLeer()}</div><div class="grupo"><select data-sel="rv" aria-label="Video"><option value="todos">Todos los videos</option>${vs.map(w=>`<option value="${w.id}" ${w.id==vista.rv?'selected':''}>${e(w.titulo)}</option>`).join('')}</select>${RR.map(r=>`<button data-red="${r}" aria-pressed="${vista.redes.includes(r)}">${R[r][0]}</button>`).join('')}<span style="width:14px"></span>${opc('rango',Object.fromEntries(Object.entries(RANGOS).map(([k,x])=>[k,x[0]])))}</div>
+  <div class="fila">${[[v?hace(fecha(v)):n(vs.length),v?'publicado hace':'videos publicados'],[red1(va),'vistas por hora, ahora'+(ant&&va!=null?` <b style="color:var(--texto)">${va>ant*1.15?'▲ más':va<ant*.85?'▼ menos':'= igual'}</b> que la hora anterior`:'')],[mejor?red1(mejor[1]):'—',mejor?`en la mejor hora: ${f(mejor[0],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:'mejor hora'],[tv?red1(tl/tv*100):'—','likes cada 100 vistas'],[va>0&&prox?dura((prox-tv)/va*HORA):'—',prox?`para llegar a ${n(prox)}, si sigue a este ritmo`:'']].map(([c,l])=>`<div class="caja"><div class="cifra" style="font-size:30px">${c}</div><div class="suave chico">${l}</div></div>`).join('')}</div>
+  <h2>Cuándo llegan las vistas</h2><div class="fila tres">${vista.redes.map(barras).join('')}</div>
+  <div class="caja"><h2>Tus horas fuertes</h2>${calor()}</div>
+  <div class="caja"><h2>Vistas a la misma edad</h2><p class="suave" style="margin-top:0">Así comparas videos con justicia: cuántas vistas tenía cada uno a las mismas horas de publicado.</p><div class="tabla"><table><tr><th>Publicación<th>Edad${E.map(h=>`<th>${h<48?h+' h':h/24+' días'}`).join('')}<th>Vistas/h</tr>${filas.map(([w,[r,i]])=>`<tr><td>${punto(r)}<button class="enlace" ${abrir(w)}>${e(w.titulo)}</button><td>${hace(nace(r,i))}${E.map(h=>`<td>${Date.now()<nace(r,i)+h*HORA?'<span class="suave">falta</span>':red1(aEdad(r,i,h)==null?null:Math.round(aEdad(r,i,h)))}`).join('')}<td>${red1(ritmoAhora(r,i))}</tr>`).join('')}</table></div></div>
+  <div class="caja"><h2>Cuánto tardó en llegar</h2><div class="tabla"><table><tr><th>Publicación${meta.slice(0,6).map(m=>`<th>${n(m)}`).join('')}</tr>${filas.map(([w,x])=>`<tr><td>${punto(x[0])}${e(w.titulo)}${meta.slice(0,6).map(m=>{const c=cruce(x,m);return`<td>${c==null?'<span class="suave">—</span>':dura(c)}`}).join('')}</tr>`).join('')}</table></div></div>
+  ${soloDueno(v)}<p class="suave chico">Leo las cifras cada ${D.cada} minutos, aunque tu computadora esté apagada. Los contadores públicos de cada red se actualizan con algo de atraso, así que las horas son aproximadas.</p>`};
+
+// ---------- Pruebas A/B ----------
+let nueva={tipo:'titulo',video:'',a:'',b:'',horas:'3',red:'yt'};
+const pubsDe=r=>Object.entries(D.estado[r]?.videos||{}).sort((a,b)=>new Date(b[1].fecha)-new Date(a[1].fecha));
+const nomPub=(r,i)=>{const x=D.estado[r]?.videos?.[i]||{};return`${(x.titulo||'Sin texto').slice(0,48)} · ${f(x.fecha,{day:'numeric',month:'short'})}`};
+function conexion(){
+  if(D.google=='conectado')return`<div class="caja"><b>✓ YouTube conectado.</b> <span class="suave">El panel puede cambiar títulos y miniaturas, solo en las pruebas que tú empieces.</span></div>`;
+  return`<div class="caja"><b>YouTube todavía no entregó datos de este canal.</b> <span class="suave">Se intenta de nuevo en cada lectura.</span></div>`}
+function formulario(){
+  const q=nueva,vs=D.videos.filter(v=>v.redes.yt),v=vs.find(x=>x.id==q.video)||vs[0];if(!v&&q.tipo!='version')return'';if(v)q.video=v.id;
+  const T=opc2({titulo:'Título',miniatura:'Miniatura',version:'Dos videos'},q.tipo),sel=`<label>Video<br><select data-n="video">${vs.map(x=>`<option value="${x.id}" ${x==v?'selected':''}>${e(x.titulo)}</option>`).join('')}</select></label>`;
+  let c='';
+  if(q.tipo=='titulo'){q.a||=v.textos.yt_titulo;q.b||=v.titulos?.[0]||'';c=`${sel}<p><label>A, el actual<br><input data-n="a" maxlength="100" value="${e(q.a)}" style="width:100%"></label></p><p><label>B, el que quieres probar<br><input data-n="b" maxlength="100" value="${e(q.b)}" style="width:100%"></label></p>`}
+  if(q.tipo=='miniatura'){const m=v.miniaturas||[];if(!m.includes(q.a))q.a=m[0]||'';if(!m.includes(q.b)||q.b==q.a)q.b=m.find(x=>x!=q.a)||'';c=`${sel}<p>Elige dos. La primera que toques será la A; la segunda, la B.</p><div class="minis">${m.map(x=>`<button data-mini="${x}" aria-pressed="${x==q.a||x==q.b}">${foto(x)}<b>${x==q.a?'A':x==q.b?'B':'&nbsp;'}</b></button>`).join('')}<label class="boton">+ Agregar<input type="file" accept="image/*" data-subemini="${v.id}"></label></div><p class="suave chico">En los Shorts, la miniatura se ve en la búsqueda y en la página del canal. En el feed el video arranca solo, así que ahí pesa más el primer segundo.</p>`}
+  if(q.tipo=='version'){const l=pubsDe(q.red),o=s=>l.map(([i])=>`<option value="${i}" ${i==s?'selected':''}>${e(nomPub(q.red,i))}</option>`).join('');if(!l.some(x=>x[0]==q.a))q.a=l[0]?.[0]||'';if(!l.some(x=>x[0]==q.b)||q.a==q.b)q.b=l.find(x=>x[0]!=q.a)?.[0]||'';c=`<p class="suave" style="margin-top:0">Publica dos versiones con distinto comienzo y el panel las compara a la misma edad. No hace falta conectar nada.</p><label>Red<br><select data-n="red">${RR.map(r=>`<option value="${r}" ${r==q.red?'selected':''}>${R[r][0]}</option>`).join('')}</select></label>${l.length<2?`<p>Aún hay ${l.length} ${l.length==1?'publicación':'publicaciones'} en ${R[q.red][0]}. Hacen falta dos.</p>`:`<p><label>A<br><select data-n="a">${o(q.a)}</select></label></p><p><label>B<br><select data-n="b">${o(q.b)}</select></label></p>`}`}
+  const falta=q.tipo!='version'?D.google!='conectado'&&'Conecta YouTube para empezar.':pubsDe(q.red).length<2&&'Falta la segunda publicación.';
+  return`<div class="caja"><h2>Nueva prueba</h2><div class="grupo">${T}</div>${c}${q.tipo!='version'?`<label>Cada turno dura<br><select data-n="horas">${[[3,'3 horas (hasta 3 días y medio)'],[6,'6 horas (hasta 7 días)'],[12,'12 horas (hasta 14 días)']].map(([h,t])=>`<option value="${h}" ${h==q.horas?'selected':''}>${t}</option>`).join('')}</select></label><p class="suave chico">El panel irá cambiando ${q.tipo=='titulo'?'el título':'la miniatura'} en YouTube. Al final deja la ganadora; si no hay diferencia clara, vuelve la A. Funciona con la computadora apagada.</p>`:''}<p><button class="fuerte" data-probar ${falta?'disabled style="cursor:not-allowed"':''}>Empezar prueba</button> <span class="suave">${falta||''}</span></p></div>`}
+const opc2=(o,s)=>Object.entries(o).map(([k,t])=>`<button data-tipo="${k}" aria-pressed="${k==s}">${t}</button>`).join('');
+function tarjeta(p){
+  const L=['A','B'],borrar=`<button data-borrar="${p.id}">Quitar</button>`;
+  if(p.tipo=='version'){const E=[1,3,6,24,48,168],[a,b]=p.opciones,g=E.map(h=>[h,aEdad(p.red,a,h),aEdad(p.red,b,h)]),u=g.filter(x=>x[1]!=null&&x[2]!=null).at(-1);
+    let t='Todavía no hay una edad en común para comparar.';if(u){const[h,x,y]=u,k=(Math.max(x,y)+1)/(Math.min(x,y)+1);t=`A las ${h} horas ${k<1.3?'van parejas':`la ${y>x?'B':'A'} tiene ${k.toFixed(1).replace('.',',')} veces más vistas`}.`}
+    return`<div class="caja"><div class="cab" style="margin:0 0 10px"><h3>Dos videos en ${R[p.red][0]}</h3>${borrar}</div><p><b>${t}</b></p><div class="tabla"><table><tr><th>Versión${E.map(h=>`<th>${h<48?h+' h':h/24+' días'}`).join('')}</tr>${p.opciones.map((i,k)=>`<tr><td><b>${L[k]}</b> ${e(nomPub(p.red,i))}${g.map(x=>`<td>${x[k+1]==null?'—':n(Math.round(x[k+1]))}`).join('')}</tr>`).join('')}</table></div><p class="suave chico" style="margin-bottom:0">Decide a las 48 horas. Un solo duelo orienta, no demuestra: repite el mismo tipo de comienzo en dos o tres videos.</p></div>`}
+  const r=p.resultado||{pares:0,vistas:[0,0]},v=D.videos.find(x=>x.id==p.video),fin=p.estado=='terminada',b=p.bloques.at(-1),m=r.mejora==null?'':`${Math.abs(Math.round(r.mejora*100))} % más vistas por hora`;
+  const t=p.cortada?'La detuviste. Quedó la A.':fin?r.ganadora==null?'Sin diferencia clara. Quedó la A.':`Ganó la ${L[r.ganadora]}, con ${m}. Ya quedó puesta.`:r.pares<8?`Juntando datos: ${r.pares} de 8 pares para la primera revisión.`:`Sin ganadora en la primera revisión. Sigue hasta 14 pares (va por ${r.pares}).`;
+  return`<div class="caja"><div class="cab" style="margin:0 0 10px"><h3>${p.tipo=='titulo'?'Título':'Miniatura'}: ${e(v?.titulo)}</h3>${fin?borrar:p.estado=='corriendo'?`<button data-cancelar="${p.id}">Detener y dejar la A</button>`:''}</div><p><b>${t}</b></p>${p.error?`<p class="err">${e(p.error)} El panel lo vuelve a intentar solo.</p>`:''}${fin?'':`<div class="barra" style="--c:var(--oro)"><i style="width:${r.pares/14*100}%"></i></div>`}
+  <div class="fila tres" style="margin:14px 0 0">${p.opciones.map((o,k)=>`<div class="con">${p.tipo=='miniatura'?foto(o):''}<div><b>${L[k]}</b>${!fin&&b?.op==k&&!b.hasta?' <span class="et" style="margin:0">puesta ahora</span>':''}${fin&&(r.ganadora||0)==k?' <span class="et" style="margin:0">✓ quedó</span>':''}<br>${p.tipo=='titulo'?e(o)+'<br>':''}<span class="suave chico">${n(r.vistas[k])} vistas en sus turnos</span></div></div>`).join('')}</div>${!fin&&m&&r.pares?`<p class="suave chico" style="margin-bottom:0">Por ahora la ${r.mejora>0?'B':'A'} lleva ${m}. Todavía puede ser azar.</p>`:''}</div>`}
+P.pruebas=()=>{const l=[...D.pruebas].reverse(),act=l.filter(p=>p.estado!='terminada'),fin=l.filter(p=>p.estado=='terminada');
+  return`<div class="cab"><h1>Pruebas A/B</h1></div>${act.map(tarjeta).join('')}${conexion()}${formulario()}${fin.length?`<h2>Terminadas</h2>${fin.map(tarjeta).join('')}`:''}
+  <div class="caja"><h2>Qué se puede probar en cada red</h2><div class="tabla"><table class="iz"><tr><th>Red<th>Título o texto<th>Miniatura<th>Dos versiones del video</tr><tr><td>${punto('yt')}YouTube<td>Automático<td>Automático<td>Publicas las dos; el panel compara</tr><tr><td>${punto('ig')}Instagram<td>No<td>No<td>Con «reel de prueba», cuando la cuenta tenga los seguidores que pide</tr><tr><td>${punto('tt')}TikTok<td>No<td>No<td>Publicas las dos; el panel compara</tr></table></div><p class="suave chico" style="margin-bottom:0">La prueba A/B oficial de YouTube no acepta Shorts. Por eso el panel alterna las opciones por turnos y compara vistas por hora.</p></div>`};
+
+// ---------- Comparar videos, también contra Pieza por Pieza ----------
+const NOM={propio:'Así Se Construía',militar:'Militar por Dentro',amigo:'Pieza por Pieza'};
+const Comparar=(()=>{const C=['--s1','--s2','--s3'],MAX=3;let red='yt',rango=3,sel={},G;
+const N=x=>x==null?'—':n(Math.round(x)),D1=x=>x==null?'—':x.toFixed(1).replace('.',','),edad=h=>h<1.5?`${Math.round(h*60)} min`:h<48?`${D1(h)} h`:`${D1(h/24)} días`;
 // vistas estimadas a cierta hora de vida, entre dos lecturas; null si no se midió ese momento
 function a(v,t){if(t<=v.fecha)return 0;if(v.p[0]&&t<v.p[0][0]&&v.p[0][0]-v.fecha>7200)return null;let q=[v.fecha,0];for(const p of v.p){if(p[0]>=t){const d=p[0]-q[0];return d>7200&&t-q[0]>1800&&p[0]-t>1800?null:q[1]+(p[1]-q[1])*(t-q[0])/(d||1)}q=p}return t-q[0]<4500?q[1]:null}
-const ult=v=>v.p.at(-1)||[E.t,0,0,0]
-const orden=q=>q==canal?0:q=='amigo'?2:1
-function lista(r){const o=[];for(const q of Object.keys(NOM)){const c=E.canales[q]?.[r];if(!c)continue;for(const[i,v]of Object.entries(c.videos)){const ob=q!='amigo'&&E.obras.find(x=>x.redes[r]==i);const u=ult(v),h=(E.t-v.fecha)/3600,b=a(v,E.t-3600),st=E.studio?.[i];o.push({i,q,v,u,h,titulo:ob?ob.titulo:v.titulo.replace(/\s*#.*/,'').replace(/^(.{44}\S*).*/s,'$1…'),ritmo:h<1?u[1]:b==null?null:Math.max(0,u[1]-b),lk:u[1]>=20&&u[2]!=null?100*u[2]/u[1]:null,cm:u[1]>=20&&u[3]!=null?1000*u[3]/u[1]:null,st:st?.p.at(-1),dur:st?.dur,ap:E.api?.[r+'-'+q]?.videos?.[i]})}}return o.sort((x,y)=>orden(x.q)-orden(y.q)||y.v.fecha-x.v.fecha)}
-const elegidos=L=>{sel[canal+red]??=L.slice(0,2).map(x=>x.i);return sel[canal+red].map((i,k)=>i&&({...L.find(x=>x.i==i),c:`var(${C[k]})`})).filter(x=>x&&x.i)}
-function linea(L){const W=m.clientWidth>620?1000:380,H=W>600?330:270,mx=W>600?56:46,top=14,bot=30,V=L.map(x=>({...x,pts:(o=>o[0]&&o[0][0]>2?o:[[0,0],...o])(x.v.p.map(p=>[(p[0]-x.v.fecha)/3600,p[1]])).filter(p=>p[0]>=0&&p[0]<=rango)}))
-const Y0=Math.max(10,...V.flatMap(x=>x.pts.map(p=>p[1]))),e=10**Math.floor(Math.log10(Y0/3)),paso=[1,2,5,10].map(k=>k*e).find(k=>Y0/k<=4),Y=Math.ceil(Y0/paso)*paso
-const x=h=>mx+(W-mx-14)*h/rango,y=v=>top+(H-top-bot)*(1-v/Y);let s=''
-for(let k=0;k<=Y;k+=paso)s+=`<line x1="${mx}" x2="${W-14}" y1="${y(k)}" y2="${y(k)}" stroke="var(--linea)"/><text x="${mx-7}" y="${y(k)+4}" text-anchor="end">${N(k)}</text>`
-for(let k=0;k<=3;k++){const h=rango*k/3;s+=`<text x="${x(h)}" y="${H-8}" text-anchor="${k==3?'end':k?'middle':'start'}">${k?(rango>48?h/24+' días':h+' h'):'al publicar'}</text>`}
+const orden=q=>q==canal?0:q=='amigo'?2:1;
+function lista(r){const o=[];for(const q of Object.keys(NOM)){const c=E.canales[q]?.[r];if(!c)continue;for(const[i,v]of Object.entries(c.videos)){const ob=(E.plan?.[q]||[]).find(x=>x.redes[r]?.id==i),u=v.p.at(-1)||[E.t,0,0,0],h=(E.t-v.fecha)/3600,b=a(v,E.t-3600),st=E.studio?.[i];
+o.push({i,q,v,u,h,titulo:ob?ob.titulo:v.titulo.replace(/\s*#.*/,'').replace(/^(.{44}\S*).*/s,'$1…'),ritmo:h<1?u[1]:b==null?null:Math.max(0,u[1]-b),lk:u[1]>=20&&u[2]!=null?100*u[2]/u[1]:null,cm:u[1]>=20&&u[3]!=null?1000*u[3]/u[1]:null,qd:ob&&cifra(ob,r,'quedaron'),st:st?.p.at(-1),dur:ob?.duracion||st?.dur,ap:E.api?.[r+'-'+q]?.videos?.[i]})}}return o.sort((x,y)=>orden(x.q)-orden(y.q)||y.v.fecha-x.v.fecha)}
+const elegidos=L=>{sel[canal+red]??=L.slice(0,2).map(x=>x.i);return sel[canal+red].map((i,k)=>i&&({...L.find(x=>x.i==i),c:`var(${C[k]})`})).filter(x=>x&&x.i)};
+function linea(L){const W=$('#m').clientWidth>620?1000:380,H=W>600?330:270,mx=W>600?56:46,top=14,bot=30,V=L.map(x=>({...x,pts:(o=>o[0]&&o[0][0]>2?o:[[0,0],...o])(x.v.p.map(p=>[(p[0]-x.v.fecha)/3600,p[1]])).filter(p=>p[0]>=0&&p[0]<=rango)}));
+const Y0=Math.max(10,...V.flatMap(x=>x.pts.map(p=>p[1]))),z=10**Math.floor(Math.log10(Y0/3)),paso=[1,2,5,10].map(k=>k*z).find(k=>Y0/k<=4),Y=Math.ceil(Y0/paso)*paso,x=h=>mx+(W-mx-14)*h/rango,y=v=>top+(H-top-bot)*(1-v/Y);let s='';
+for(let k=0;k<=Y;k+=paso)s+=`<line x1="${mx}" x2="${W-14}" y1="${y(k)}" y2="${y(k)}" stroke="var(--linea)"/><text x="${mx-7}" y="${y(k)+4}" text-anchor="end">${N(k)}</text>`;
+for(let k=0;k<=3;k++){const h=rango*k/3;s+=`<text x="${x(h)}" y="${H-8}" text-anchor="${k==3?'end':k?'middle':'start'}">${k?(rango>48?D1(h/24)+' días':h+' h'):'al publicar'}</text>`}
 for(const v of V){let d='',q;for(const p of v.pts){const salto=q&&p[0]-q[0]>2;d+=(q&&!salto?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1);if(salto)s+=`<line x1="${x(q[0])}" y1="${y(q[1])}" x2="${x(p[0])}" y2="${y(p[1])}" stroke="${v.c}" stroke-width="1.5" stroke-dasharray="2 5"/>`;q=p}
 s+=`<path d="${d}" fill="none" stroke="${v.c}" stroke-width="2" stroke-linejoin="round"/>`;if(q&&q[0])s+=`<circle cx="${x(q[0])}" cy="${y(q[1])}" r="4.5" fill="${v.c}" stroke="var(--panel)" stroke-width="2"/>`}
 return{svg:`<svg id="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="Vistas según las horas desde que se publicó cada video">${s}<line id="cur" y1="${top}" y2="${H-bot}" stroke="var(--suave)" visibility="hidden"/></svg><div class="tip" id="tip" hidden></div>`,x,W,mx}}
-function avisos(){const o=[],L=lista('yt'),P=L.filter(x=>x.q==canal);if(P[0]&&P[1]){const h=Math.min(P[0].h,P[1].h),x=a(P[0].v,P[0].v.fecha+h*3600),y=a(P[1].v,P[1].v.fecha+h*3600);if(x!=null&&y>0){const d=Math.round(100*(x/y-1));o.push(`En YouTube, <b>${esc(P[0].titulo)}</b> tiene ${N(x)} vistas a las ${edad(h)} de publicado; <b>${esc(P[1].titulo)}</b> tenía ${N(y)}: ${Math.abs(d)<10?'van parejos':`${Math.abs(d)} % ${d>0?'más':'menos'}`}.`)}}
-for(const x of P)if(x.st&&x.st[1]<60)o.push(`<b>${esc(x.titulo)}</b>: se quedó mirando el ${D(x.st[1])} %. Primero hay que arreglar el comienzo; la meta es 60 %.`)
-const md=l=>{l=l.filter(x=>x.lk!=null&&x.u[1]>=200).map(x=>x.lk).sort((p,q)=>p-q);return l.length?l[l.length>>1]:null},p=md(P),q=md(L.filter(x=>x.q=='amigo'));if(p&&q)o.push(`Likes cada 100 vistas en YouTube: vos ${D(p)}, Pieza por Pieza ${D(q)}.`)
-for(const r in R){const f=lista(r).filter(x=>x.q==canal&&x.h>1&&x.h<72&&x.ritmo>=30).sort((x,y)=>y.ritmo-x.ritmo)[0];if(f)o.push(`En ${R[r]}, <b>${esc(f.titulo)}</b> está creciendo: ${N(f.ritmo)} vistas en la última hora.`)}
-return o}
-// datos que solo ve quien maneja la cuenta; cada fila aparece cuando la red ya los entregó
-const por=(x,k,t)=>t>=20&&x!=null?k*x/t:null
-function extra(S){const f=red=='yt'?[['Suscriptores que trajo',x=>x.ap?.dueño?.subscribersGained,N],['Compartidos cada 1.000',x=>por(x.ap?.dueño?.shares,1000,x.ap?.dueño?.views),D]]:red=='ig'?[['Personas alcanzadas',x=>x.ap?.reach,N],['Guardados cada 1.000',x=>por(x.ap?.saved,1000,x.ap?.views),D],['Compartidos cada 1.000',x=>por(x.ap?.shares,1000,x.ap?.views),D],['Segundos vistos (promedio)',x=>x.ap?.ig_reels_avg_watch_time==null?null:x.ap.ig_reels_avg_watch_time/1000,D],['Pasaron de largo (%)',x=>x.ap?.reels_skip_rate,D]]:[];return f.filter(([,k])=>S.some(x=>k(x)!=null))}
-const ORI={SHORTS:'Feed de Shorts',YT_SEARCH:'Búsqueda',YT_CHANNEL:'Página del canal',SUBSCRIBER:'Suscriptores',EXT_URL:'Otras páginas',NO_LINK_OTHER:'Directo',NOTIFICATION:'Avisos',RELATED_VIDEO:'Sugeridos',YT_OTHER_PAGE:'Otras partes de YouTube',PLAYLIST:'Listas',SOUND_PAGE:'Página del sonido',HASHTAGS:'Hashtags'}
-function retencion(S){S=S.filter(x=>x.ap?.retencion?.length>2);if(!S.length)return'';const W=m.clientWidth>620?1000:380,H=230,x=v=>46+(W-60)*v,Y=Math.max(1,...S.flatMap(s=>s.ap.retencion.map(p=>p[1]))),y=v=>12+(H-42)*(1-v/Y)
-return`<section><h2>En qué momento se van</h2><div class="f s">${S.map(s=>`<span><i class="p" style="background:${s.c}"></i>${esc(s.titulo)}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Porcentaje de gente que sigue mirando a lo largo de cada video">${[0,.5,1].map(v=>`<line x1="46" x2="${W-14}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linea)"/><text x="40" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`).join('')}<text x="46" y="${H-8}">comienzo</text><text x="${W-14}" y="${H-8}" text-anchor="end">final</text>${S.map(s=>`<path fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" d="M${s.ap.retencion.map(p=>x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')}"/>`).join('')}</svg>${S.map(s=>{const o=s.ap.origen||[],t=o.reduce((a,b)=>a+b[1],0);return t?`<p class="s"><b>${esc(s.titulo)}</b> llega por: ${o.slice(0,4).map(([k,v])=>`${esc(ORI[k]||k)} ${Math.round(100*v/t)} %`).join(', ')}.</p>`:''}).join('')}<small>YouTube entrega esto con uno a tres días de demora.</small></section>`}
-function pintar(){const L=lista(red),S=elegidos(L),G=linea(S),h=S.length>1?Math.min(...S.map(x=>x.h)):0,ahora=Date.now()/1000
-const caja=r=>{const c=E.canales[canal]?.[r];if(!c)return`<section><div class="s">${R[r]}</div><div class="n">–</div><div class="s">todavía sin cuenta</div></section>`;const V=Object.values(c.videos),t=V.reduce((s,v)=>s+ult(v)[1],0),ho=lista(r).filter(x=>x.q==canal).map(x=>a(x.v,E.t-3600)),g=ho.includes(null)?null:t-ho.reduce((s,x)=>s+x,0)
-return`<section><div class="s">${R[r]}</div><div class="n">${N(t)}</div><div class="s">${g==null?'':`+${N(g)} última hora<br>`}${N(c.seg.at(-1)?.[1])} ${c.seg.at(-1)?.[1]==1?'seguidor':'seguidores'}</div>${c.error?`<div class="mal">No respondió; dato de ${hace(ahora-(c.leido||E.t))}</div>`:''}</section>`}
-const mejor=(k)=>{const v=S.map(k).filter(x=>x!=null);return S.length>1&&new Set(v).size>1?Math.max(...v):null}
-const F=[['Vistas ahora',x=>x.u[1],N],h&&[`Vistas a las ${edad(h)}`,x=>a(x.v,x.v.fecha+h*3600),N],['Última hora',x=>x.ritmo,N],['Likes cada 100',x=>x.lk,D],['Comentarios cada 1.000',x=>x.cm,D],red=='yt'&&['Se quedaron (%)',x=>x.st?.[1],D],red=='yt'&&['Visto del video (%)',x=>x.ap?.dueño?.averageViewPercentage??(x.st?.[2]&&x.dur?100*x.st[2]/x.dur:null),N],...extra(S)].filter(Boolean)
-const av=avisos(),viejo=ahora-E.t>1800
-m.innerHTML=`<header><div><h1>${NOM[canal]}</h1><small class="${viejo?'mal':''}">Datos de ${hace(ahora-E.t)}${viejo?': está atrasado':''}</small></div><div class="f" style="margin:0"><button id="cel">Copiar enlace</button><button id="act">Actualizar</button></div></header>
-<div class="f">${PROPIOS.map(q=>`<button data-c="${q}" aria-pressed="${q==canal}">${NOM[q]}</button>`).join('')}</div>
-<div class="redes">${Object.keys(R).map(caja).join('')}</div>
-${av.length?`<section><h2>Lo importante</h2><ul>${av.map(x=>`<li>${x}</li>`).join('')}</ul></section>`:''}
-<section><h2>Comparar videos</h2><div class="f">${Object.keys(R).map(r=>`<button data-red="${r}" aria-pressed="${r==red}">${R[r]}</button>`).join('')}</div>
-<div class="s" style="margin-bottom:8px">Elegí hasta ${MAX}. Se comparan por horas de vida, no por fecha.</div>
-<div class="eleg">${[...Array(MAX).keys()].map(k=>`<label><i class="p" style="background:var(${C[k]})"></i><select data-k="${k}" aria-label="Video ${k+1}"><option value="">Ninguno</option>${Object.entries(NOM).sort((x,y)=>orden(x[0])-orden(y[0])).map(([q,t])=>{const l=L.filter(x=>x.q==q);return l.length?`<optgroup label="${t}">${l.map(x=>`<option value="${esc(x.i)}" ${sel[canal+red][k]==x.i?'selected':''}>${esc(x.titulo)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>`).join('')}</div>
-<div class="f">${[[3,'3 h'],[24,'24 h'],[168,'7 días']].map(([v,t])=>`<button data-r="${v}" aria-pressed="${v==rango}">${t}</button>`).join('')}</div>
-<div class="f s">${S.map(x=>`<span><i class="p" style="background:${x.c}"></i>${esc(x.titulo)}</span>`).join('')}</div><div class="caja">${S.length?G.svg:'<p>Elegí un video.</p>'}</div><small>Línea punteada: tramo sin mediciones.</small>
-<div class="t cmp" style="margin-top:14px"><table><tr><th></th>${S.map(x=>`<th><i class="p" style="background:${x.c}"></i>${esc(x.titulo.slice(0,34))}</th>`).join('')}</tr>${F.map(([t,k,f])=>{const b=mejor(k);return`<tr><td>${t}</td>${S.map(x=>{const v=k(x);return`<td class="${v!=null&&v===b?'gana':''}">${f(v)}</td>`}).join('')}</tr>`}).join('')}</table></div>
-${red=='yt'&&S.some(x=>x.st)?`<small>“Se quedaron” sale de YouTube Studio y se carga a mano (última carga: ${hace(ahora-Math.max(...S.filter(x=>x.st).map(x=>x.st[0])))}).</small>`:''}</section>
+const por=(x,k,t)=>t>=20&&x!=null?k*x/t:null;
+const extra=S=>(red=='yt'?[['Suscriptores que trajo',x=>x.ap?.dueño?.subscribersGained,N],['Compartidos cada 1.000',x=>por(x.ap?.dueño?.shares,1000,x.ap?.dueño?.views),D1]]:red=='ig'?[['Personas alcanzadas',x=>x.ap?.reach,N],['Guardados cada 1.000',x=>por(x.ap?.saved,1000,x.ap?.views),D1],['Compartidos cada 1.000',x=>por(x.ap?.shares,1000,x.ap?.views),D1],['Segundos vistos (promedio)',x=>x.ap?.ig_reels_avg_watch_time==null?null:x.ap.ig_reels_avg_watch_time/1000,D1]]:[]).filter(([,k])=>S.some(x=>k(x)!=null));
+function retencion(S){S=S.filter(x=>x.ap?.retencion?.length>2);if(!S.length)return'';const W=$('#m').clientWidth>620?1000:380,H=230,x=v=>46+(W-60)*v,Y=Math.max(1,...S.flatMap(s=>s.ap.retencion.map(p=>p[1]))),y=v=>12+(H-42)*(1-v/Y);
+return`<div class="caja lienzo"><h2>En qué momento se van</h2>${leyenda(S)}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Porcentaje de gente que sigue mirando a lo largo de cada video">${[0,.5,1].map(v=>`<line x1="46" x2="${W-14}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linea)"/><text x="40" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`).join('')}<text x="46" y="${H-8}">comienzo</text><text x="${W-14}" y="${H-8}" text-anchor="end">final</text>${S.map(s=>`<path fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" d="M${s.ap.retencion.map(p=>x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')}"/>`).join('')}</svg><p class="suave chico" style="margin-bottom:0">YouTube entrega esto con uno a tres días de demora.</p></div>`}
+const leyenda=S=>`<div class="ley suave chico">${S.map(x=>`<span><i class="punto" style="--c:${x.c}"></i>${e(x.titulo)}</span>`).join('')}</div>`;
+function avisos(){const o=[],L=lista('yt'),P=L.filter(x=>x.q==canal);if(P[0]&&P[1]){const h=Math.min(P[0].h,P[1].h),x=a(P[0].v,P[0].v.fecha+h*3600),y=a(P[1].v,P[1].v.fecha+h*3600);if(x!=null&&y>0){const d=Math.round(100*(x/y-1));o.push(`En YouTube, <b>${e(P[0].titulo)}</b> tiene ${N(x)} vistas a las ${edad(h)} de publicado; <b>${e(P[1].titulo)}</b> tenía ${N(y)}: ${Math.abs(d)<10?'van parejos':`${Math.abs(d)} % ${d>0?'más':'menos'}`}.`)}}
+const md=l=>{l=l.filter(x=>x.lk!=null&&x.u[1]>=200).map(x=>x.lk).sort((p,q)=>p-q);return l.length?l[l.length>>1]:null},p=md(P),q=md(L.filter(x=>x.q=='amigo'));if(p&&q)o.push(`Likes cada 100 vistas en YouTube: ${NOM[canal]} ${D1(p)}, Pieza por Pieza ${D1(q)}.`);return o}
+function html(){const L=lista(red),S=elegidos(L),h=S.length>1?Math.min(...S.map(x=>x.h)):0,av=avisos();G=linea(S);
+const mejor=k=>{const v=S.map(k).filter(x=>x!=null);return S.length>1&&new Set(v).size>1?Math.max(...v):null};
+const F=[['Vistas ahora',x=>x.u[1],N],h&&[`Vistas a las ${edad(h)}`,x=>a(x.v,x.v.fecha+h*3600),N],['Última hora',x=>x.ritmo,N],['Likes cada 100',x=>x.lk,D1],['Comentarios cada 1.000',x=>x.cm,D1],['Se quedaron a ver (%)',x=>x.qd,N],red=='yt'&&['Visto del video (%)',x=>x.ap?.dueño?.averageViewPercentage??(x.st?.[2]&&x.dur?100*x.st[2]/x.dur:null),N],...extra(S)].filter(x=>x&&(x[0]!='Se quedaron a ver (%)'||S.some(y=>y.qd!=null)));
+return`<div class="cab"><h1>Comparar</h1>${botonLeer()}</div>${av.length?`<div class="caja"><h2>Lo importante</h2><ul class="cons">${av.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+<div class="caja lienzo"><div class="grupo">${RR.map(r=>`<button data-cred="${r}" aria-pressed="${r==red}">${R[r][0]}</button>`).join('')}<span style="width:14px"></span>${[[3,'3 h'],[24,'24 h'],[168,'7 días']].map(([v,t])=>`<button data-cr="${v}" aria-pressed="${v==rango}">${t}</button>`).join('')}</div>
+<p class="suave" style="margin-top:0">Elige hasta ${MAX}. Se comparan por horas de vida, no por fecha.</p>
+<div class="eleg">${[...Array(MAX).keys()].map(k=>`<label><i class="punto" style="--c:var(${C[k]})"></i><select data-ck="${k}" aria-label="Video ${k+1}"><option value="">Ninguno</option>${Object.entries(NOM).sort((x,y)=>orden(x[0])-orden(y[0])).map(([q,t])=>{const l=L.filter(x=>x.q==q);return l.length?`<optgroup label="${t}">${l.map(x=>`<option value="${e(x.i)}" ${sel[canal+red][k]==x.i?'selected':''}>${e(x.titulo)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>`).join('')}</div>
+${leyenda(S)}<div style="position:relative">${S.length?G.svg:'<p>Elige un video.</p>'}</div><p class="suave chico">Línea punteada: tramo sin mediciones.</p>
+<div class="tabla cmp"><table><tr><th></th>${S.map(x=>`<th><i class="punto" style="--c:${x.c}"></i>${e(x.titulo.slice(0,34))}</th>`).join('')}</tr>${F.map(([t,k,g])=>{const b=mejor(k);return`<tr><td>${t}</td>${S.map(x=>{const v=k(x);return`<td class="${v!=null&&v===b?'gana':''}">${g(v)}</td>`}).join('')}</tr>`}).join('')}</table></div></div>
 ${red=='yt'?retencion(S):''}
-<section><h2>Todos en ${R[red]}</h2><div class="t"><table><tr><th>Video</th><th>Edad</th><th>Vistas</th><th>Última hora</th><th>Likes</th><th>Cada 100</th><th>Coment.</th></tr>${L.map(x=>`<tr><td><a href="${esc(x.v.url)}" target="_blank" rel="noreferrer">${esc(x.titulo)}</a>${x.q!=canal?`<br><small>${NOM[x.q]}</small>`:''}</td><td>${edad(x.h)}</td><td>${N(x.u[1])}</td><td>${N(x.ritmo)}</td><td>${N(x.u[2])}</td><td>${D(x.lk)}</td><td>${N(x.u[3])}</td></tr>`).join('')}</table></div></section>`
-m.querySelector('#cel').onclick=async e=>{const u=location.origin+location.pathname+'#k='+localStorage.panelk;try{await navigator.clipboard.writeText(u);e.target.textContent='Copiado'}catch{prompt('Tu enlace privado',u)}}
-m.querySelector('#act').onclick=e=>{e.target.textContent='Leyendo…';traer()}
-m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{localStorage.panelc=canal=b.dataset.c;pintar()});m.querySelectorAll('[data-red]').forEach(b=>b.onclick=()=>{red=b.dataset.red;pintar()});m.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rango=+b.dataset.r;pintar()})
-m.querySelectorAll('[data-k]').forEach(b=>b.onchange=()=>{const s=sel[canal+red],i=b.value||null;for(let j=0;j<MAX;j++){s[j]??=null;if(i&&s[j]==i)s[j]=null}s[+b.dataset.k]=i;pintar()})
-const g=m.querySelector('#g'),tip=m.querySelector('#tip');if(g){g.onpointermove=e=>{const b=g.getBoundingClientRect(),px=(e.clientX-b.left)*G.W/b.width,h=Math.max(0,Math.min(rango,rango*(px-G.mx)/(G.W-G.mx-14))),c=g.querySelector('#cur');c.setAttribute('x1',G.x(h));c.setAttribute('x2',G.x(h));c.setAttribute('visibility','visible');tip.hidden=false
-tip.innerHTML=`<b>A las ${edad(h)}</b>`+S.map(x=>`<br><i class="p" style="background:${x.c}"></i>${x.h<h?'todavía no llegó':a(x.v,x.v.fecha+h*3600)==null?'sin medición':N(a(x.v,x.v.fecha+h*3600))+' vistas'}`).join('');const w=tip.offsetWidth,l=e.clientX-b.left;tip.style.left=(l+w+20>b.width?Math.max(0,l-w-12):l+12)+'px'}
-g.onpointerleave=()=>{tip.hidden=true;g.querySelector('#cur').setAttribute('visibility','hidden')}}}
-const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
-async function traer(){try{const k=location.hash.match(/k=([\w-]{43})/)?.[1]||localStorage.panelk;if(!k){m.innerHTML='<h1>Panel privado</h1><p>Abrilo con tu enlace completo.</p>';return}
-const url=(document.documentElement.dataset.datos||'estado.bin')+'?'+Math.floor(Date.now()/60000),r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('sin datos '+r.status);const x=new Uint8Array(await r.arrayBuffer())
-let t;try{t=await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(0,12)},await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']),x.slice(12))}catch{m.innerHTML='<h1>El enlace no es válido</h1><p>Abrilo con tu enlace completo.</p>';return}
-localStorage.panelk=k;if(location.hash)history.replaceState(0,'',location.pathname);E=JSON.parse(new TextDecoder().decode(t));for(const q of Object.values(E.canales))for(const r of Object.values(q))for(const v of Object.values(r.videos)){let x=0;for(const p of v.p)p[1]=x=Math.max(x,p[1]||0)}pintar()}catch(e){if(E)pintar();else m.innerHTML='<h1>No pude leer los datos</h1><p>Probá de nuevo en un minuto.</p>'}}
-let ancho=innerWidth;addEventListener('resize',()=>{if(E&&innerWidth!=ancho){ancho=innerWidth;pintar()}});addEventListener('hashchange',traer);setInterval(()=>document.hidden||traer(),300000);document.addEventListener('visibilitychange',()=>document.hidden||traer());traer()
-</script></body></html>
+<div class="caja"><h2>Todos en ${R[red][0]}</h2><div class="tabla"><table><tr><th>Video</th><th>Edad</th><th>Vistas</th><th>Última hora</th><th>Likes</th><th>Cada 100</th><th>Comentarios</th></tr>${L.map(x=>`<tr><td><a href="${e(x.v.url)}" target="_blank" rel="noopener">${e(x.titulo)}</a>${x.q!=canal?`<br><span class="suave chico">${NOM[x.q]}</span>`:''}</td><td>${edad(x.h)}</td><td>${N(x.u[1])}</td><td>${N(x.ritmo)}</td><td>${N(x.u[2])}</td><td>${D1(x.lk)}</td><td>${N(x.u[3])}</td></tr>`).join('')}</table></div></div>`}
+addEventListener('click',ev=>{const d=ev.target.closest('button')?.dataset;if(d?.cred){red=d.cred;pintar()}else if(d?.cr){rango=+d.cr;pintar()}});
+addEventListener('change',ev=>{const b=ev.target;if(b.dataset.ck==null)return;const s=sel[canal+red],i=b.value||null;for(let j=0;j<MAX;j++){s[j]??=null;if(i&&s[j]==i)s[j]=null}s[+b.dataset.ck]=i;pintar()});
+addEventListener('pointermove',ev=>{const g=$('#g');if(!g)return;const tip=$('#tip'),c=g.querySelector('#cur');if(!g.contains(ev.target)){tip.hidden=true;c.setAttribute('visibility','hidden');return}
+const b=g.getBoundingClientRect(),px=(ev.clientX-b.left)*G.W/b.width,h=Math.max(0,Math.min(rango,rango*(px-G.mx)/(G.W-G.mx-14))),S=elegidos(lista(red));c.setAttribute('x1',G.x(h));c.setAttribute('x2',G.x(h));c.setAttribute('visibility','visible');tip.hidden=false;
+tip.innerHTML=`<b>A las ${edad(h)}</b>`+S.map(x=>{const v=a(x.v,x.v.fecha+h*3600);return`<br><i class="punto" style="--c:${x.c}"></i>${x.h<h?'todavía no llegó':v==null?'sin medición':N(v)+' vistas'}`}).join('');const w=tip.offsetWidth,l=ev.clientX-b.left;tip.style.left=(l+w+20>b.width?Math.max(0,l-w-12):l+12)+'px'});
+return{html}})();
+P.comparar=()=>Comparar.html();
+
+// ---------- Qué hacer ahora ----------
+function consejos(){
+  const c=[],vs=D.videos.filter(salio);
+  vs.forEach(v=>pubs(v).forEach(([r,i])=>{const a=ritmoAhora(r,i),b=ritmoAhora(r,i,1),ed=Date.now()-nace(r,i);
+    if(a>=20&&b!=null&&a>b*1.5)c.push(`<b>${R[r][0]} está acelerando:</b> ${red1(a)} vistas por hora contra ${red1(b)} la hora anterior. Responde todos los comentarios ahora.`);
+    if(ed>24*HORA&&serie(r,i).at(-1)[1]<50)c.push(`<b>${R[r][0]} no arrancó</b> con «${e(v.titulo)}»: menos de 50 vistas en ${dura(ed)}. Prueba otro comienzo en el próximo.`);
+    if(r=='yt'&&ed>48*HORA&&cifra(v,'yt','quedaron')==null)c.push(`<b>Mira en YouTube Studio cuántos se quedaron a ver</b> «${e(v.titulo)}» y anótalo al abrir el video. Es la cifra que mejor muestra si el comienzo engancha.`);
+    const q=cifra(v,r,'quedaron');if(q!=null&&q<70)c.push(`<b>Solo el ${q} % se quedó a ver</b> «${e(v.titulo)}» en ${R[r][0]}. El primer segundo es lo que hay que cambiar. Como guía, suele apuntarse a 70 % o más.`)}));
+  if(!D.videos.some(v=>v.estado=='listo'&&!salio(v)))c.push('<b>No hay ningún video terminado para publicar.</b> '+(x=>x?`El siguiente de la lista es «${e(x.titulo)}».`:'Tampoco hay ninguno en la lista.')(D.videos.find(v=>!salio(v))));
+  const d=new Date;for(let k=0;k<8;k++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+k,20);if(x>d&&[1,4,5,6].includes(x.getDay())){c.push(`<b>Próximo buen momento para publicar:</b> ${f(x,{weekday:'long',day:'numeric',month:'long'})}, a las 20:00.`);break}}
+  return`<div class="caja"><h2>Qué hacer ahora</h2><ul class="cons">${c.slice(0,6).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+
+addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tipo){nueva={...nueva,tipo:d.tipo,a:'',b:''};pintar()}
+  else if(d.mini){if(d.mini==nueva.a||d.mini==nueva.b)[nueva.a,nueva.b]=[nueva.b,nueva.a];else[nueva.a,nueva.b]=[nueva.b,d.mini];pintar()}
+  else if('probar'in d){b.disabled=true;if(await mandar({que:'probar',...nueva})){nueva={...nueva,a:'',b:''};pintar();avisar('Enviado. Aparece aquí en unos segundos')}else b.disabled=false}
+  else if(d.cancelar)mandar({que:'cancelar',id:d.cancelar});else if(d.borrar)mandar({que:'borrar',id:d.borrar})});
+addEventListener('change',async ev=>{const t=ev.target,d=t.dataset;
+  if(d.n){nueva[d.n]=t.value;if(d.n=='video'||d.n=='red')nueva.a=nueva.b='';if(d.n!='a'&&d.n!='b'||nueva.tipo=='version')pintar()}
+  else if(d.subemini&&t.files[0]){try{const im=await createImageBitmap(t.files[0]),c=document.createElement('canvas');c.width=1080;c.height=1920;const k=Math.max(1080/im.width,1920/im.height);c.getContext('2d').drawImage(im,(1080-im.width*k)/2,(1920-im.height*k)/2,im.width*k,im.height*k);if(await mandar({id:d.subemini,que:'miniatura',valor:c.toDataURL('image/jpeg',.9)}))avisar('Enviada. Aparece aquí en unos segundos')}catch{avisar('Esa imagen no se pudo leer')}}});
+addEventListener('pointermove',ev=>{const g=ev.target.closest?.('[data-g]');document.querySelectorAll('.globo.fijo').forEach(x=>x.remove());if(!g)return;const b=g.getBoundingClientRect(),x=document.createElement('div');x.className='globo fijo';x.textContent=g.dataset.g;document.body.append(x);const w=x.offsetWidth/2+6;x.style.left=Math.min(innerWidth-w,Math.max(w,b.left+b.width/2))+'px';x.style.top=b.top-6+'px'});
+setInterval(()=>document.querySelectorAll('[data-desde]').forEach(x=>x.textContent=dura(Date.now()-x.dataset.desde)),20000);
+
+function pintar(){
+  const s=P[location.hash.slice(1)]?location.hash.slice(1):'resumen',N={resumen:['Resumen'],redes:['En las redes'],ritmo:['Ritmo'],comparar:['Comparar'],pruebas:['Pruebas A/B',D.pruebas.filter(p=>p.estado!='terminada').length||''],videos:['Videos',D.videos.length],calendario:['Calendario'],series:['Series',new Set(D.videos.map(v=>v.serie)).size],reglas:['Reglas']};
+  $('#menu').innerHTML=Object.entries(N).map(([k,[t,c]])=>`<a href="#${k}" ${k==s?'aria-current="page"':''}>${t}<span>${c??''}</span></a>`).join('');$('#m').innerHTML=P[s]();fotos();
+  $('#canales').innerHTML=['propio','militar'].map(q=>`<button data-canal="${q}" aria-pressed="${q==canal}"><img src="${q}.png" alt="">${NOM[q]}</button>`).join('');
+  const viejo=Date.now()/1e3-E.t>1800;$('#cuando').innerHTML=`<span class="${viejo?'err':''}">Leído hace <span data-desde="${E.t*1e3}">${dura(Date.now()-E.t*1e3)}</span>${viejo?': está atrasado':''}</span>${pend.some(p=>p.o.que!='leer')?'<br>Guardando un cambio…':''}`}
+// ---------- Datos en la nube, cifrados. La clave está en tu enlace y no sale de este equipo ----------
+const REPO='DanteCastelao/panel-canales',API=`https://api.github.com/repos/${REPO}/`,BUZON=1,PRUEBA=document.documentElement.dataset.datos;
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),a64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+let clave,llave,vista_sha='',pend=[];try{pend=JSON.parse(localStorage.panelpend||'[]')}catch{}
+const abrirCifrado=async x=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(0,12)},llave,x.slice(12)));
+async function entrar(){const k=location.hash.match(/k=([\w-]{43})/)?.[1]||localStorage.panelk;if(!k)return false;if(k==clave)return true;
+  clave=k;llave=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['encrypt','decrypt']);return true}
+// este permiso solo sirve para escribir en el buzón; viaja cifrado dentro de los datos
+const permiso=()=>E?.gh?{Authorization:'Bearer '+E.gh}:{};
+async function traer(sha){
+  if(!await entrar()){const x=new Error('Abre el panel con tu enlace completo.');x.claro=1;throw x}
+  let url=PRUEBA;
+  if(!url){if(!sha)try{sha=(await(await fetch(API+'branches/datos',{cache:'no-store',headers:permiso()})).json()).commit?.sha}catch{}
+    if(sha&&sha==vista_sha)return;url=`https://raw.githubusercontent.com/${REPO}/${sha||'datos'}/estado.bin`}
+  const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('sin datos '+r.status);
+  let x;try{x=JSON.parse(new TextDecoder().decode(await abrirCifrado(new Uint8Array(await r.arrayBuffer()))))}catch{const y=new Error('El enlace no es válido. Abre el panel con tu enlace completo.');y.claro=1;throw y}
+  localStorage.panelk=clave;if(/k=/.test(location.hash))history.replaceState(0,'',location.pathname);
+  if(E&&(x.m||x.t)<(E.m||E.t))return;vista_sha=sha||'';E=x;
+  for(const q of Object.values(E.canales))for(const r of Object.values(q))for(const v of Object.values(r.videos)){let y=0;for(const p of v.p)p[1]=y=Math.max(y,p[1]||0)}
+  const listo=pend.filter(p=>E.buzon?.[p.n]);pend=pend.filter(p=>!E.buzon?.[p.n]&&Date.now()/1000-p.t<13*3600);
+  guardarPend();for(const p of listo){const error=E.buzon[p.n][1];setTimeout(()=>avisar(error||({probar:'Prueba en marcha',miniatura:'Miniatura agregada'}[p.o.que]||'Guardado')),50)}
+  pend.forEach(p=>aplicar(p.o));armar()}
+const guardarPend=()=>{try{localStorage.panelpend=JSON.stringify(pend.filter(p=>p.o.que!='miniatura'))}catch{}};
+// el cambio se ve enseguida; la nube lo confirma unos segundos después
+function aplicar(o){const l=((E.plan??={})[o.canal]??=[]),v=l.find(x=>x.id==o.id);
+  if(o.que=='borrar')E.pruebas[o.canal]=(E.pruebas?.[o.canal]||[]).filter(p=>p.id!=o.id);if(!v)return;
+  if(o.que=='plan'||o.que=='estado')v[o.que]=o.valor;
+  if(o.que=='manual'){const m=((v.manual??={})[o.red]??={});if(String(o.valor)==='')delete m[o.campo];else m[o.campo]=+o.valor}
+  if(o.que=='enlace')for(const[r,p]of Object.entries({yt:/(?:shorts\/|watch\?v=|youtu\.be\/)([\w-]{11})/,tt:/tiktok\.com\/@[\w.]+\/video\/(\d+)/,ig:/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p)\/([\w-]+)/})){const i=o.valor.match(p)?.[1],w=E.canales[o.canal]?.[r]?.videos?.[i];if(w)v.redes[r]={id:i,url:w.url,fecha:new Date(w.fecha*1e3).toISOString()}}}
+// arma los datos con la misma forma que usaba el panel de la computadora
+function armar(){const estado={};for(const r of RR){const c=E.canales[canal]?.[r]||{videos:{},seg:[]},api=E.api?.[r+'-'+canal]?.videos||{},videos={};
+    for(const[i,w]of Object.entries(c.videos)){const u=w.p.at(-1)||[0,0,null,null],x=api[i]||{},d=x.dueño||{};
+      videos[i]={vistas:u[1],likes:u[2],comentarios:u[3],titulo:w.titulo,url:w.url,fecha:new Date(w.fecha*1e3).toISOString(),alcance:x.reach,guardados:x.saved,compartidos:x.shares??d.shares,quedaron:x.reels_skip_rate==null?null:Math.round(100-x.reels_skip_rate)}}
+    estado[r]={videos,error:c.error,leido:c.leido?c.leido*1e3:null,seguidores:c.seg?.at(-1)?.[1],likes_cuenta:c.likes}}
+  const y=E.api?.['yt-'+canal];
+  D={estado,videos:E.plan?.[canal]||[],pruebas:E.pruebas?.[canal]||[],cada:10,google:y?'conectado':'falta',analitica:y?{leido:y.t*1e3,videos:Object.fromEntries(Object.entries(y.videos).filter(([,x])=>x.dueño).map(([i,x])=>[i,{...x.dueño,origen:x.origen||[],retencion:x.retencion||[]}]))}:null};memo={}}
+async function enviar(orden){const n=a64(crypto.getRandomValues(new Uint8Array(12))).replace(/\W/g,'x'),t=Math.floor(Date.now()/1000),iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},llave,new TextEncoder().encode(JSON.stringify({n,t,orden})))),x=new Uint8Array(12+c.length);x.set(iv);x.set(c,12);
+  const z=a64(x),P=6e4,total=Math.ceil(z.length/P);for(let k=0;k<total;k++){const r=await fetch(API+`issues/${BUZON}/comments`,{method:'POST',headers:{...permiso(),Accept:'application/vnd.github+json'},body:JSON.stringify({body:`${orden.que=='leer'?'leer':'cambio'} ${n} ${k+1}/${total} ${z.slice(k*P,k*P+P)}`})});if(!r.ok)throw Error('buzón '+r.status)}
+  return{n,t}}
+const SIN='Falta conectar el botón de guardar. El panel se lee solo cada 10 minutos.';
+async function mandar(c){if(!E.gh){avisar(SIN);pintar();if(abierto)detalle();return false}
+  const o={...c,canal};let y;try{y=await enviar(o)}catch{avisar('No se pudo guardar: revisa tu conexión y prueba de nuevo.');pintar();if(abierto)detalle();return false}
+  pend.push({...y,o});guardarPend();aplicar(o);armar();pintar();if(abierto)detalle();vigilar();return true}
+// mientras hay algo en camino, pregunta seguido hasta que la nube conteste
+let vigia;function vigilar(){clearTimeout(vigia);let k=0;const f=async()=>{if(!pend.length&&!ocupado)return;await refrescar();if(++k<80)vigia=setTimeout(f,k<40?4000:20000)};vigia=setTimeout(f,5000)}
+async function refrescar(sha){try{await traer(sha)}catch{return}
+  if(ocupado&&E.buzon?.[ocupado]){ocupado=false;const m=RR.filter(r=>D.estado[r].error);avisar(m.length?'No se pudo leer '+m.map(r=>R[r][0]).join(' ni '):'Cifras al día')}
+  if(document.activeElement?.matches('input,select')||$('#dlg video,#dlg iframe'))return;pintar();if(abierto)detalle()}
+async function leerYa(){if(ocupado)return;if(!E.gh){await refrescar();return avisar('Ya ves lo último. Se lee solo cada 10 minutos.')}ocupado='…';pintar();try{ocupado=(await enviar({que:'leer'})).n}catch{ocupado=false;pintar();return avisar('No pude pedir la lectura. Igual se lee sola cada 10 minutos.')}
+  const yo=ocupado;vigilar();setTimeout(()=>{if(ocupado==yo){ocupado=false;pintar();avisar('La lectura está tardando. Va a aparecer sola cuando llegue.')}},240000)}
+// ---- imágenes cifradas
+const medios={},foto=(m,x='')=>`<img data-m="${e(m)}" ${medios[m]&&medios[m]!=1?`src="${medios[m]}"`:''} alt="" ${x}>`;
+function fotos(){document.querySelectorAll('img[data-m]:not([src])').forEach(async i=>{const m=i.dataset.m;if(!medios[m]){medios[m]=1;try{const r=await fetch(PRUEBA?m:`https://raw.githubusercontent.com/${REPO}/medios/${m}`);if(!r.ok)throw 0;medios[m]=URL.createObjectURL(new Blob([await abrirCifrado(new Uint8Array(await r.arrayBuffer()))],{type:'image/jpeg'}))}catch{delete medios[m];return}}
+  if(medios[m]!=1)document.querySelectorAll(`img[data-m="${m}"]`).forEach(x=>x.src=medios[m])})}
+const avisar=t=>{($('#dlg').open?$('#dlg'):document.body).append(aviso);aviso.textContent=t;clearTimeout(avisar.t);avisar.t=setTimeout(()=>aviso.textContent='',3500)};
+const cambio=(que,valor,x={})=>mandar({id:abierto,que,valor,...x});
+addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.abrir){abierto=d.abrir;detalle();if(!$('#dlg').open)$('#dlg').showModal()}
+  else if('cerrar'in d)$('#dlg').close();
+  else if('leer'in d)leerYa();
+  else if(d.canal){canal=d.canal;localStorage.panelc=canal;Object.assign(vista,{rv:'todos',serie:'',filtro:'todos',busca:''});nueva={...nueva,video:'',a:'',b:''};armar();pintar();scrollTo(0,0)}
+  else if('copiarenlace'in d){const u=location.origin+location.pathname+'#k='+clave;try{await navigator.clipboard.writeText(u);avisar('Enlace copiado. No lo compartas: con él se puede ver y cambiar todo.')}catch{prompt('Tu enlace privado',u)}}
+  else if(d.red){const x=vista.redes.includes(d.red)?vista.redes.filter(r=>r!=d.red):RR.filter(r=>r==d.red||vista.redes.includes(r));if(x.length)vista.redes=x;pintar()}
+  else if(d.op){const[k,v]=d.op.split(':');vista[k]=v;pintar()}
+  else if('lista'in d){vista.lista=!vista.lista;pintar()}
+  else if(d.mes){vista.mes=+d.mes?vista.mes+ +d.mes:0;pintar()}
+  else if(d.copiar){await navigator.clipboard.writeText(D.videos.find(v=>v.id==abierto).textos[d.copiar]);avisar('Copiado')}
+  else if('enlace'in d&&$('#enl').value.trim())cambio('enlace',$('#enl').value.trim())});
+addEventListener('change',ev=>{const t=ev.target,d=t.dataset;if(d.cambio)cambio(d.cambio,t.value);else if(d.sel){vista[d.sel]=t.value;pintar()}else if(d.manual){const[red,campo]=d.manual.split(':');const x=t.value.replace(/[.\s]/g,'');/^\d*$/.test(x)?cambio('manual',x,{red,campo}):avisar('Escribe solo el número')}else if(d.asociar&&t.value)mandar({id:t.value,que:'enlace',valor:d.asociar})});
+addEventListener('input',ev=>{if(ev.target.id=='busca'){vista.busca=ev.target.value;const p=ev.target.selectionStart;pintar();$('#busca').focus();$('#busca').setSelectionRange(p,p)}});
+addEventListener('pointermove',ev=>{const g=ev.target.closest?.('.graf');document.querySelectorAll('.globo').forEach(x=>x.remove());if(!g)return;const b=g.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width,p=JSON.parse(g.dataset.p).reduce((a,c)=>Math.abs(c[0]-x)<Math.abs(a[0]-x)?c:a);g.insertAdjacentHTML('beforeend',`<div class="globo" style="left:${Math.min(75,Math.max(25,p[0]*100))}%;top:${p[1]-6}px">${n(p[3])} vistas · ${f(p[2])}</div>`)});
+$('#dlg').addEventListener('close',()=>{if($('#dlg').open)return;abierto=null;document.body.append(aviso);$('#dlg').innerHTML=''});
+addEventListener('hashchange',()=>{if(/k=/.test(location.hash))return location.reload();pintar();scrollTo(0,0)});
+const fallo=x=>$('#m').innerHTML=`<h1>${x.claro?'Panel privado':'No pude abrir los datos'}</h1><p>${x.claro?e(x.message):'Prueba de nuevo en un minuto.'}</p>`;
+traer().then(()=>{pintar();if(pend.length)vigilar()}).catch(fallo);
+setInterval(()=>document.hidden||refrescar(),180000);document.addEventListener('visibilitychange',()=>document.hidden||(E?refrescar():traer().then(pintar).catch(fallo)));
+let ancho=innerWidth;addEventListener('resize',()=>{if(E&&innerWidth!=ancho){ancho=innerWidth;pintar()}});
+</script>
+</body>
+</html>
