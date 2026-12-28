@@ -1,37 +1,36 @@
 name: leer
+# Cada corrida lee y publica lo pendiente cada 10 minutos durante una hora, y al terminar lanza la siguiente.
+# El horario de GitHub llega tarde o no llega: queda solo como respaldo por si la cadena se corta.
 on:
   schedule:
-    - cron: '3-59/10 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: leer
 jobs:
   leer:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 100
     env:
       TZ: America/Argentina/Buenos_Aires
       PANEL_CLAVE: ${{ secrets.PANEL_CLAVE }}
+      CLAVE_SERVIDOR: ${{ secrets.CLAVE_SERVIDOR }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Traer los datos anteriores
+      - name: Leer y publicar cada 10 minutos
         run: |
-          git fetch --depth=1 origin datos
-          git show FETCH_HEAD:estado.bin > estado.bin
-          node cifrar.mjs abrir estado.bin estado.json
-      - run: python3 recolector.py estado.json
-      - name: Datos de dueño, por API
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CLAVE_SERVIDOR: ${{ secrets.CLAVE_SERVIDOR }}
-        run: python3 nube.py medir estado.json
-      - name: Guardar cifrado
-        run: |
-          node cifrar.mjs cifrar estado.json estado.bin
-          mkdir ../salida && cp estado.bin ../salida/ && cd ../salida
-          git init -q -b datos && git add estado.bin
-          git -c user.name=panel -c user.email=panel@users.noreply.github.com commit -qm datos
-          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" push -qf "https://github.com/${{ github.repository }}.git" datos
+          fallas=0
+          for vuelta in 1 2 3 4 5 6; do
+            inicio=$(date +%s)
+            git pull -q || true
+            timeout 900 bash vuelta.sh || fallas=$((fallas+1))
+            [ $vuelta = 6 ] || { falta=$((600 - $(date +%s) + inicio)); [ $falta -gt 0 ] && sleep $falta || true; }
+          done
+          echo "vueltas con fallas: $fallas"; [ $fallas = 0 ]
+      - name: Seguir
+        if: ${{ !cancelled() }}
+        run: gh workflow run leer.yml -R ${{ github.repository }}

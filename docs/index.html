@@ -51,7 +51,7 @@ const caja=r=>{const c=E.canales[canal]?.[r];if(!c)return`<section><div class="s
 return`<section><div class="s">${R[r]}</div><div class="n">${N(t)}</div><div class="s">${g==null?'':`+${N(g)} última hora<br>`}${N(c.seg.at(-1)?.[1])} ${c.seg.at(-1)?.[1]==1?'seguidor':'seguidores'}</div>${c.error?`<div class="mal">No respondió; dato de ${hace(ahora-(c.leido||E.t))}</div>`:''}</section>`}
 const mejor=(k)=>{const v=S.map(k).filter(x=>x!=null);return S.length>1&&new Set(v).size>1?Math.max(...v):null}
 const F=[['Vistas ahora',x=>x.u[1],N],h&&[`Vistas a las ${edad(h)}`,x=>a(x.v,x.v.fecha+h*3600),N],['Última hora',x=>x.ritmo,N],['Likes cada 100',x=>x.lk,D],['Comentarios cada 1.000',x=>x.cm,D],red=='yt'&&['Se quedaron (%)',x=>x.st?.[1],D],red=='yt'&&['Visto del video (%)',x=>x.ap?.dueño?.averageViewPercentage??(x.st?.[2]&&x.dur?100*x.st[2]/x.dur:null),N],...extra(S)].filter(Boolean)
-const av=avisos(),viejo=ahora-E.t>5400
+const av=avisos(),viejo=ahora-E.t>1800
 m.innerHTML=`<header><div><h1>${NOM[canal]}</h1><small class="${viejo?'mal':''}">Datos de ${hace(ahora-E.t)}${viejo?': está atrasado':''}</small></div><div class="f" style="margin:0"><button id="cel">Copiar enlace</button><button id="act">Actualizar</button></div></header>
 <div class="f">${PROPIOS.map(q=>`<button data-c="${q}" aria-pressed="${q==canal}">${NOM[q]}</button>`).join('')}</div>
 <div class="redes">${Object.keys(R).map(caja).join('')}</div>
