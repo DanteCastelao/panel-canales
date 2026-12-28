@@ -24,7 +24,7 @@ CLAVE = PRIVADO / "clave_servidor.txt"
 if CLAVE.exists():
     os.environ["CLAVE_SERVIDOR"] = CLAVE.read_text().strip()
 YT_ID = {"propio": "UC7O-HGT_zzGdniedNtt4d9Q", "militar": "UCFGkPNKESCodyK33Xmxd9vA"}
-IG_ID = {"militar": "17841411949296628"}  # sale en la página de Meta, abajo del usuario
+IG_ID = {"militar": "17841411949296628", "propio": "17841480885786394"}  # sale en la página de Meta, abajo del usuario
 USUARIO = {"propio": "asiseconstruia", "militar": "militarpordentro"}
 PUERTO = 8791
 
