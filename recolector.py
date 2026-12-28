@@ -8,6 +8,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import nube
 from lectores import LECTORES
 
 F = pathlib.Path(sys.argv[1])
@@ -29,6 +30,10 @@ def parecido(a, b):
 
 def sumar(e, quien, red, x, t):
     c = e.setdefault("canales", {}).setdefault(quien, {}).setdefault(red, {"videos": {}, "seg": []})
+    if x.get("oficial") and not c.get("oficial"):  # Meta cuenta las vistas distinto que la web: la historia vieja se guarda aparte
+        c["oficial"] = t
+        for w in c["videos"].values():
+            w["p_web"], w["p"] = w["p"], []
     if x["seguidores"] is not None and (not c["seg"] or c["seg"][-1][1] != x["seguidores"]):
         c["seg"].append([t, x["seguidores"]])
     for i, v in x["videos"].items():
@@ -68,10 +73,22 @@ def unir(e, quien):
 def main():
     e = json.loads(F.read_text(encoding="utf-8")) if F.exists() else {}
     t = int(time.time())
-    # Instagram frena (429) si se le pide seguido: una sola cuenta por ronda, la que hace más que no se intenta
+    oficial = {}
+    try:
+        permisos = nube.llaves()["ig"]
+        for q in CUENTAS:
+            try:
+                oficial[q] = {**nube.ig_publico(next(iter(permisos.values())), CUENTAS[q]["ig"]["usuario"]), "oficial": True}
+            except Exception as x:
+                print(q, "ig oficial:", x)
+    except Exception as x:
+        print("ig oficial:", type(x).__name__)
+    ya = {q for q in CUENTAS if e.get("canales", {}).get(q, {}).get("ig", {}).get("oficial")} - set(oficial)
+    # respaldo para cuentas que nunca se leyeron por la vía oficial: la web frena (429), va una sola por ronda
     turno = e.setdefault("turno_ig", {})
-    toca = min((q for q in CUENTAS if "ig" in CUENTAS[q]), key=lambda q: turno.get(q, 0))
-    turno[toca] = t
+    toca = min((q for q in CUENTAS if q not in oficial and q not in ya), key=lambda q: turno.get(q, 0), default=None)
+    if toca:
+        turno[toca] = t
     tareas = [(q, r, c) for q, rr in CUENTAS.items() for r, c in rr.items() if r != "ig" or q == toca]
 
     def leer(a):
@@ -88,6 +105,7 @@ def main():
         return q, r, None, error
     with ThreadPoolExecutor(5) as h:
         res = list(h.map(leer, tareas))
+    res += [(q, "ig", x, None) for q, x in oficial.items()] + [(q, "ig", None, "Meta no respondió") for q in ya]
     for q, r, x, error in res:
         if error:
             e.setdefault("canales", {}).setdefault(q, {}).setdefault(r, {"videos": {}, "seg": []})["error"] = error

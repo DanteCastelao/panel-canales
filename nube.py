@@ -105,6 +105,19 @@ def ig_publicar(p, url_video, texto, url_tapa=None):
     raise Falla("Instagram tardó demasiado en procesar el video")
 
 
+def ig_publico(p, usuario):
+    """Datos públicos de cualquier cuenta profesional, por la vía oficial: no choca con el límite de la web."""
+    c = f"business_discovery.username({usuario}){{followers_count,media.limit(50){{media_type,permalink,timestamp,caption,view_count,like_count,comments_count}}}}"
+    d = pedir(IG + p["id"] + "?" + urllib.parse.urlencode({"fields": c}), cabeceras={"Authorization": "Bearer " + p["token"]})["business_discovery"]
+    sale = {}
+    for v in d.get("media", {}).get("data", []):
+        if v["media_type"] == "VIDEO":
+            i = v["permalink"].rstrip("/").split("/")[-1]
+            sale[i] = {"titulo": (v.get("caption") or "").replace("\n", " ").strip(), "url": f"https://www.instagram.com/reel/{i}/", "fecha": v["timestamp"].replace("+0000", "+00:00"),
+                       "vistas": v.get("view_count"), "likes": v.get("like_count"), "comentarios": v.get("comments_count")}
+    return {"seguidores": d.get("followers_count"), "videos": sale}
+
+
 def ig_medir(p):
     a, sale = {"Authorization": "Bearer " + p["token"]}, {}
     for v in pedir(IG + p["id"] + "/media?limit=25&fields=id,shortcode,media_type,like_count,comments_count", cabeceras=a)["data"]:
