@@ -24,6 +24,7 @@ CLAVE = PRIVADO / "clave_servidor.txt"
 if CLAVE.exists():
     os.environ["CLAVE_SERVIDOR"] = CLAVE.read_text().strip()
 YT_ID = {"propio": "UC7O-HGT_zzGdniedNtt4d9Q", "militar": "UCFGkPNKESCodyK33Xmxd9vA"}
+IG_ID = {"militar": "17841411949296628"}  # sale en la página de Meta, abajo del usuario
 USUARIO = {"propio": "asiseconstruia", "militar": "militarpordentro"}
 PUERTO = 8791
 
@@ -37,10 +38,10 @@ def portapapeles():
 
 def ig(canal):
     t = portapapeles()
-    y = nube.pedir(nube.IG + "me?fields=user_id,username", cabeceras={"Authorization": "Bearer " + t})
+    y = nube.pedir(nube.IG + IG_ID[canal] + "?fields=username", cabeceras={"Authorization": "Bearer " + t})
     if y["username"] != USUARIO[canal]:
         sys.exit(f"Esa clave es de @{y['username']}, no de @{USUARIO[canal]}")
-    nube.llaves({("ig", canal): {"token": t, "id": str(y["user_id"]), "t": int(time.time())}})
+    nube.llaves({("ig", canal): {"token": t, "id": IG_ID[canal], "t": int(time.time())}})
     print("Instagram conectado:", y["username"])
 
 

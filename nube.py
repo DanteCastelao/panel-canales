@@ -18,7 +18,7 @@ import urllib.request
 
 AQUI = pathlib.Path(__file__).resolve().parent
 REPO, COLA = "DanteCastelao/panel-canales", "cola"
-IG = "https://graph.instagram.com/v25.0/"
+IG = "https://graph.facebook.com/v25.0/"
 YT, YT_SUBIR, YT_MEDIR = "https://www.googleapis.com/youtube/v3/", "https://www.googleapis.com/upload/youtube/v3/", "https://youtubeanalytics.googleapis.com/v2/reports"
 BF, BF_SUBIR = "https://api.buffer.com", "https://uploads.buffer.com/uploads"
 CANALES = {"propio": "Así Se Construía", "militar": "Militar por Dentro"}
@@ -107,7 +107,7 @@ def ig_publicar(p, url_video, texto, url_tapa=None):
 
 def ig_medir(p):
     a, sale = {"Authorization": "Bearer " + p["token"]}, {}
-    for v in pedir(IG + "me/media?limit=25&fields=id,shortcode,media_type,like_count,comments_count", cabeceras=a)["data"]:
+    for v in pedir(IG + p["id"] + "/media?limit=25&fields=id,shortcode,media_type,like_count,comments_count", cabeceras=a)["data"]:
         if v["media_type"] != "VIDEO":
             continue
         x = {"likes": v.get("like_count"), "comentarios": v.get("comments_count")}
@@ -238,20 +238,15 @@ def publicar():
 
 
 def cuidar():
-    """Renueva los permisos de Instagram (duran 60 días) y revisa que todos sigan vivos."""
-    k, cambio, mal = llaves(), {}, []
-    for red, probar in (("ig", lambda p: pedir(IG + "me?fields=username", cabeceras={"Authorization": "Bearer " + p["token"]})), ("yt", yt_cabecera), ("tt", bf_canales)):
+    """Revisa que todos los permisos sigan vivos (los de Instagram no vencen)."""
+    k, mal = llaves(), []
+    for red, probar in (("ig", lambda p: pedir(IG + p["id"] + "?fields=username", cabeceras={"Authorization": "Bearer " + p["token"]})), ("yt", yt_cabecera), ("tt", bf_canales)):
         for canal, p in k.get(red, {}).items():
             try:
                 probar(p)
-                if red == "ig" and time.time() - p["t"] > 6 * 86400:
-                    r = pedir("https://graph.instagram.com/refresh_access_token?" + urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": p["token"]}))
-                    cambio[red, canal] = {**p, "token": r["access_token"], "t": int(time.time())}
                 print(red, canal, "bien")
             except Falla as x:
                 mal.append(f"{red} {canal}: {x}")
-    if cambio:
-        llaves(cambio)
     if mal:
         sys.exit("Hay que volver a conectar: " + " | ".join(mal))
 
