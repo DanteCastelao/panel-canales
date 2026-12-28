@@ -46,7 +46,7 @@ return`<section><div class="s">${R[r]}</div><div class="n">${N(t)}</div><div cla
 const mejor=(k)=>{const v=S.map(k).filter(x=>x!=null);return S.length>1&&new Set(v).size>1?Math.max(...v):null}
 const F=[['Vistas ahora',x=>x.u[1],N],h&&[`Vistas a las ${edad(h)}`,x=>a(x.v,x.v.fecha+h*3600),N],['Última hora',x=>x.ritmo,N],['Likes cada 100',x=>x.lk,D],['Comentarios cada 1.000',x=>x.cm,D],red=='yt'&&['Se quedaron (%)',x=>x.st?.[1],D],red=='yt'&&['Visto del video (%)',x=>x.st?.[2]&&x.dur?100*x.st[2]/x.dur:null,N]].filter(Boolean)
 const av=avisos(),viejo=ahora-E.t>5400
-m.innerHTML=`<header><div><h1>${NOM[canal]}</h1><small class="${viejo?'mal':''}">Datos de ${hace(ahora-E.t)}${viejo?': está atrasado':''}</small></div><button id="act">Actualizar</button></header>
+m.innerHTML=`<header><div><h1>${NOM[canal]}</h1><small class="${viejo?'mal':''}">Datos de ${hace(ahora-E.t)}${viejo?': está atrasado':''}</small></div><div class="f" style="margin:0"><button id="cel">Copiar enlace</button><button id="act">Actualizar</button></div></header>
 <div class="f">${PROPIOS.map(q=>`<button data-c="${q}" aria-pressed="${q==canal}">${NOM[q]}</button>`).join('')}</div>
 <div class="redes">${Object.keys(R).map(caja).join('')}</div>
 ${av.length?`<section><h2>Lo importante</h2><ul>${av.map(x=>`<li>${x}</li>`).join('')}</ul></section>`:''}
@@ -58,6 +58,7 @@ ${av.length?`<section><h2>Lo importante</h2><ul>${av.map(x=>`<li>${x}</li>`).joi
 <div class="t cmp" style="margin-top:14px"><table><tr><th></th>${S.map(x=>`<th><i class="p" style="background:${x.c}"></i>${esc(x.titulo.slice(0,34))}</th>`).join('')}</tr>${F.map(([t,k,f])=>{const b=mejor(k);return`<tr><td>${t}</td>${S.map(x=>{const v=k(x);return`<td class="${v!=null&&v===b?'gana':''}">${f(v)}</td>`}).join('')}</tr>`}).join('')}</table></div>
 ${red=='yt'&&S.some(x=>x.st)?`<small>“Se quedaron” y “visto” salen de YouTube Studio y se cargan a mano (última carga: ${hace(ahora-Math.max(...S.filter(x=>x.st).map(x=>x.st[0])))}).</small>`:''}</section>
 <section><h2>Todos en ${R[red]}</h2><div class="t"><table><tr><th>Video</th><th>Edad</th><th>Vistas</th><th>Última hora</th><th>Likes</th><th>Cada 100</th><th>Coment.</th></tr>${L.map(x=>`<tr><td><a href="${esc(x.v.url)}" target="_blank" rel="noreferrer">${esc(x.titulo)}</a>${x.q!=canal?`<br><small>${NOM[x.q]}</small>`:''}</td><td>${edad(x.h)}</td><td>${N(x.u[1])}</td><td>${N(x.ritmo)}</td><td>${N(x.u[2])}</td><td>${D(x.lk)}</td><td>${N(x.u[3])}</td></tr>`).join('')}</table></div></section>`
+m.querySelector('#cel').onclick=async e=>{const u=location.origin+location.pathname+'#k='+localStorage.panelk;try{await navigator.clipboard.writeText(u);e.target.textContent='Copiado'}catch{prompt('Tu enlace privado',u)}}
 m.querySelector('#act').onclick=e=>{e.target.textContent='Leyendo…';traer()}
 m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{localStorage.panelc=canal=b.dataset.c;pintar()});m.querySelectorAll('[data-red]').forEach(b=>b.onclick=()=>{red=b.dataset.red;pintar()});m.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rango=+b.dataset.r;pintar()})
 m.querySelectorAll('[data-k]').forEach(b=>b.onchange=()=>{const s=sel[canal+red],i=b.value||null;for(let j=0;j<MAX;j++){s[j]??=null;if(i&&s[j]==i)s[j]=null}s[+b.dataset.k]=i;pintar()})

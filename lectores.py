@@ -2,6 +2,8 @@
 import datetime as dt
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -49,7 +51,14 @@ def leer_yt(cuenta):
 
 
 def leer_tt(cuenta):
-    t = pagina("https://www.tiktok.com/embed/@" + cuenta["usuario"])
+    for espera in (4, 10, 20, 0):  # a los servidores de la nube TikTok a veces los frena un momento
+        try:
+            t = pagina("https://www.tiktok.com/embed/@" + cuenta["usuario"])
+            break
+        except urllib.error.HTTPError as x:
+            if x.code != 429 or not espera:
+                raise
+            time.sleep(espera)
     estado = json.loads(re.search(r'<script id="__FRONTITY_CONNECT_STATE__"[^>]*>(.*?)</script>', t, re.S)[1])
     lista = []
     def buscar(o):
@@ -69,7 +78,11 @@ def leer_tt(cuenta):
                      "url": f"https://www.tiktok.com/@{cuenta['usuario']}/video/{i}"}
     if not videos and '"videoList":[]' not in t:
         raise ValueError("TikTok no mostró los videos esta vez")
-    p = pagina("https://www.tiktok.com/@" + cuenta["usuario"])
+    try:
+        p = pagina("https://www.tiktok.com/@" + cuenta["usuario"])
+    except Exception as x:  # el perfil solo agrega seguidores y likes; las vistas ya están
+        print("tt perfil:", x)
+        p = ""
     likes = num(r'"stats":\{[^}]*"heartCount":(\d+)', p)
     if len(videos) == 1 and num(r'"stats":\{[^}]*"videoCount":(\d+)', p) == 1:
         next(iter(videos.values()))["likes"] = likes  # con un solo video, el total de la cuenta es el del video
