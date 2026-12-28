@@ -268,6 +268,10 @@ def medir(ruta):
                 continue
             try:
                 api[f"{red}-{canal}"] = {"t": t, "videos": f(p, list(c["videos"]))}
+                for i, x in api[f"{red}-{canal}"]["videos"].items():  # la cifra oficial corrige la última lectura pública
+                    q = c["videos"].get(i, {}).get("p")
+                    if q:
+                        q[-1] = [q[-1][0], max(q[-1][1] or 0, x.get("views") or 0), *(y if y is not None else z for y, z in zip((x.get("likes"), x.get("comentarios")), q[-1][2:]))]
                 print(red, canal, len(api[f"{red}-{canal}"]["videos"]), "videos por API")
             except (Falla, KeyError) as x:
                 print(red, canal, x if isinstance(x, Falla) else "respuesta inesperada")
