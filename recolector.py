@@ -13,7 +13,7 @@ from lectores import LECTORES
 F = pathlib.Path(sys.argv[1])
 CUENTAS = {
     "propio": {"yt": {"canal": "UC7O-HGT_zzGdniedNtt4d9Q"}, "ig": {"usuario": "asiseconstruia"}, "tt": {"usuario": "asiseconstruia"}},
-    "militar": {"yt": {"canal": "UCFGkPNKESCodyK33Xmxd9vA"}, "ig": {"usuario": "militarpordentro"}},
+    "militar": {"yt": {"canal": "UCFGkPNKESCodyK33Xmxd9vA"}, "ig": {"usuario": "militarpordentro"}, "tt": {"usuario": "gta.6.news20"}},
     "amigo": {"yt": {"canal": "UCl09zf6f8poW6yiTtODoDQA"}, "ig": {"usuario": "pieza_por_pieza3d"}},
 }
 

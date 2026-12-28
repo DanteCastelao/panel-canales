@@ -1,0 +1,19 @@
+name: cuidar
+on:
+  schedule:
+    - cron: '41 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publicar
+jobs:
+  cuidar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLAVE_SERVIDOR: ${{ secrets.CLAVE_SERVIDOR }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 nube.py cuidar

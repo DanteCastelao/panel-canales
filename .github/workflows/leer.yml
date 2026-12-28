@@ -22,6 +22,12 @@ jobs:
           git show FETCH_HEAD:estado.bin > estado.bin
           node cifrar.mjs abrir estado.bin estado.json
       - run: python3 recolector.py estado.json
+      - name: Datos de dueño, por API
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLAVE_SERVIDOR: ${{ secrets.CLAVE_SERVIDOR }}
+        run: python3 nube.py medir estado.json
       - name: Guardar cifrado
         run: |
           node cifrar.mjs cifrar estado.json estado.bin
