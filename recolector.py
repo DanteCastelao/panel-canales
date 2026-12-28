@@ -68,7 +68,11 @@ def unir(e, quien):
 def main():
     e = json.loads(F.read_text(encoding="utf-8")) if F.exists() else {}
     t = int(time.time())
-    tareas = [(q, r, c) for q, rr in CUENTAS.items() for r, c in rr.items()]
+    # Instagram frena (429) si se le pide seguido: una sola cuenta por ronda, la que hace más que no se intenta
+    turno = e.setdefault("turno_ig", {})
+    toca = min((q for q in CUENTAS if "ig" in CUENTAS[q]), key=lambda q: turno.get(q, 0))
+    turno[toca] = t
+    tareas = [(q, r, c) for q, rr in CUENTAS.items() for r, c in rr.items() if r != "ig" or q == toca]
 
     def leer(a):
         q, r, c = a
@@ -78,6 +82,8 @@ def main():
                 return q, r, LECTORES[r]({**c, "ids": previos}), None
             except Exception as x:
                 error = f"{type(x).__name__}: {x}"[:140]
+                if "429" in error:
+                    break
                 time.sleep(3)
         return q, r, None, error
     with ThreadPoolExecutor(5) as h:
