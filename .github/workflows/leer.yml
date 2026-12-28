@@ -1,0 +1,31 @@
+name: leer
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: leer
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: America/Argentina/Buenos_Aires
+      PANEL_CLAVE: ${{ secrets.PANEL_CLAVE }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Traer los datos anteriores
+        run: |
+          git fetch --depth=1 origin datos
+          git show FETCH_HEAD:estado.bin > estado.bin
+          node cifrar.mjs abrir estado.bin estado.json
+      - run: python3 recolector.py estado.json
+      - name: Guardar cifrado
+        run: |
+          node cifrar.mjs cifrar estado.json estado.bin
+          mkdir ../salida && cp estado.bin ../salida/ && cd ../salida
+          git init -q -b datos && git add estado.bin
+          git -c user.name=panel -c user.email=panel@users.noreply.github.com commit -qm datos
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" push -qf "https://github.com/${{ github.repository }}.git" datos
