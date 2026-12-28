@@ -220,6 +220,8 @@ def publicar():
                         temporales.append(f"{clave}.{fin}")
                         guardar(d / f"{clave}.{fin}")
                 url = f"https://github.com/{REPO}/releases/download/{COLA}/{clave}"
+                if f["canal"] not in llaves().get("ig", {}):
+                    raise Falla("el Instagram de " + CANALES[f["canal"]] + " no está conectado")
                 salir = ig_publicar(llaves()["ig"][f["canal"]], url + ".mp4", f["texto"], url + ".jpg" if tapa else None)
                 marcar("saliendo")
                 salir()
