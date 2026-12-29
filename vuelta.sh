@@ -9,7 +9,10 @@ if [ "$modo" = leer ]; then
 fi
 python3 plan.py estado.json || mal=1
 node cifrar.mjs cifrar estado.json estado.bin || exit 1
-d=$(mktemp -d) && cp estado.bin "$d" && cd "$d" && git init -q -b datos && git add estado.bin
+d=$(mktemp -d) && cp estado.bin "$d"
+# cifras sin cifrar para el widget del celular: si falla, el panel sigue igual
+python3 vistas.py estado.json "$d/vistas.json" || { rm -f "$d/vistas.json"; mal=1; }
+cd "$d" && git init -q -b datos && git add .
 git -c user.name=panel -c user.email=panel@users.noreply.github.com commit -qm datos
 git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -qf "https://github.com/$GITHUB_REPOSITORY.git" datos || exit 1
 cd "$OLDPWD" && python3 buzon.py limpiar estado.json
